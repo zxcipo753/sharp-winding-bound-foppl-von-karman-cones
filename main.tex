@@ -1,0 +1,2011 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.88in,centering,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{24,65,96}
+\definecolor{positive}{RGB}{15,102,106}
+\definecolor{negative}{RGB}{143,70,26}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A sharp winding bound for free-centre Föppl–von Kármán cones},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Calculus of variations and thin elastic sheets}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\loc}{\mathrm{loc}}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\sym}{sym}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wind}{wind}
+\DeclareMathOperator{\sech}{sech}
+\pagestyle{myheadings}
+\markboth{\small\scshape Peiwei Wu and Qian Peng}{\small\scshape Free-centre Föppl--von Kármán cones}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\title{\vspace{-2.6em}\LARGE\bfseries A sharp winding bound for free-centre\\[2pt]
+  Föppl--von Kármán cones}
+\author{Peiwei Wu and Qian Peng\thanks{Corresponding author. \href{mailto:pengqian@pku.edu.cn}{pengqian@pku.edu.cn}.}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every neutral $H^2$ conical clamp on a bounded planar Lipschitz
+domain containing the origin, we prove
+$\liminf_{h\downarrow0} m_h/(h^2\log(1/h))\ge c_*\|D\|_1$.
+Here $m_h$ is the infimum of the Föppl--von Kármán energy with
+free centre, $D$ is the winding number of the boundary slope loop
+and $c_*=14.87095805\ldots$ in the Frobenius normalization.
+We determine the optimal constant, classify its equality cases and
+prove a quadratic remainder in the $L^1$ distance of windings, with
+optimal exponent. An explicit positive $C^3$ extremizer gives a
+normalized limit of $8.49614265\ldots$. Along differentiable neutral
+paths through it the lower limit agrees with conical bending to
+second order. We decompose the winding by localizing a weighted
+Hessian determinant and counting annuli about moving centres.
+Mixed area and a clamped eigenvalue problem give the sharp angular
+bound. Strict convexity of the positive winding regions controls
+the cost of splitting.
+\end{abstract}
+
+\section{The clamped cone problem}\label{sec:intro}
+
+The bending energy of a cone is the same on all concentric annuli of a
+given radius ratio. Cutting off the cone inside a disk of radius $h$ therefore
+gives a precise candidate for the leading energy. If only the rim is
+clamped, what prevents a sheet from moving the singularity or dividing it
+among several centres? Even when the logarithmic order of the energy is
+known, a count of scales up to a multiplicative constant cannot decide
+whether either operation saves energy.
+
+Let $\Omega\subset\R^2$ be a bounded Lipschitz domain containing $0$.
+For an in-plane displacement $U\in W^{1,2}(\Omega;\R^2)$ and a height
+$w\in W^{2,2}(\Omega)$ set
+\begin{equation}\label{eq:energy}
+\begin{aligned}
+ E_h(U,w)&=\int_\Omega\bigl(|E|^2+h^2|D^2w|^2\bigr)\dd x,\qquad 0<h<1,\\
+ E&=e(U)+\tfrac12 Dw\otimes Dw-A,\qquad e(U)=\tfrac12(DU+DU^T).
+\end{aligned}
+\end{equation}
+The matrix norms are Frobenius norms. The strain belongs to $L^2$
+since $Dw\in L^4$ by Sobolev embedding. The prestrain $A$ is any constant
+symmetric matrix. The change $U\mapsto U-Ax$ removes $A$ from the strain
+and simultaneously changes the in-plane trace.
+
+Write $\T=\R/(2\pi\mathbb Z)$, $n(\theta)=(\cos\theta,\sin\theta)$,
+$\tau=n'$ and $x=rn(\theta)$. For real $f,g\in H^2(\T)$ put
+\[
+ \kappa_f=f+f'',\qquad p_f=fn+f'\tau,\qquad
+ K(f)=\int_\T\kappa_f^2,\qquad B(f,g)=\int_\T(fg-f'g').
+\]
+An angular integral without a measure uses $\dd\theta$.
+We call $f$ \emph{neutral} if $B(f,f)=0$. For such $f$ choose a periodic
+primitive $\beta$ as in
+\begin{equation}\label{eq:clamp}
+\begin{aligned}
+ w_c(rn)&=rf, & Dw_c(rn)&=p_f,\\
+ U_c(rn)&=Ax+r\bigl(-\tfrac12 f^2 n+\beta\tau\bigr),
+ &\beta'&=\tfrac12(f^2-f'^2).
+\end{aligned}
+\end{equation}
+The admissible class $\A_f$ consists of all such Sobolev pairs with
+\[
+ (U,w,Dw)=(U_c,w_c,Dw_c)\quad\text{in trace on all of }\partial\Omega.
+\]
+Write $m_h(f)=\inf_{\A_f}E_h$. The term \emph{free centre} means that
+there is no point constraint at $0$. We make no assumption about the
+location or number of singularities in a limit.
+
+To check compatibility, the $rr,\theta\theta,r\theta$ components of
+$e(r(\gamma n+\beta\tau))$ are $\gamma,\gamma+\beta',\gamma'/2$.
+Setting the three strain components to zero gives exactly
+$\gamma=-f^2/2$ and \eqref{eq:clamp}. The increment of $\beta$ over one
+period is $B(f,f)/2$. An additive constant changes $U_c$ by an
+infinitesimal rotation and leaves the infimum unchanged. Away from $0$,
+\[
+ p_f'=\kappa_f\tau,\qquad
+ D^2w_c=r^{-1}\kappa_f\tau\otimes\tau .
+\]
+In particular, $K(f)$ is the squared Hessian integral on $1<r<\ee$.
+
+Let $D_f(y)=\wind(p_f,y)$, with counterclockwise winding positive.
+The loop $p_f$ is absolutely continuous and its image has zero planar
+measure. Green's formula gives
+\[
+ \int_{\R^2} D_f(y)\dd y
+ =\tfrac12\int_\T\det(p_f,p_f')=\tfrac12 B(f,f).
+\]
+Thus the signed area vanishes. The absolute area $\|D_f\|_1$ counts
+regions with the absolute value of their multiplicity.
+
+\subsection{Main result}
+
+For $0<\alpha<\pi/2$ write $L=\pi-\alpha$ and define $k=k(\alpha)$
+and $a=a(\alpha)$ by
+\[
+ k\tanh(kL)=\tan\alpha,\quad k>0,\qquad
+ a\tan(a\alpha)=\tan\alpha,\quad \pi<a\alpha<3\pi/2 .
+\]
+The branches specify unique roots.
+
+\begin{theorem}[Sharp winding bound]\label{thm:main}
+For each fixed $\Omega$ and $A$ as above, every neutral $f\in H^2(\T)$ satisfies
+\begin{equation}\label{eq:sandwich}
+ c_*\|D_f\|_1
+ \le \liminf_{h\downarrow0}\frac{m_h(f)}{h^2\log(1/h)}
+ \le \limsup_{h\downarrow0}\frac{m_h(f)}{h^2\log(1/h)}
+ \le K(f).
+\end{equation}
+The largest coefficient valid on the left for all such $f$ is
+\begin{equation}\label{eq:price}
+ c_*=\min_{0<\alpha<\pi/2}\bigl(k(\alpha)^2+a(\alpha)^2\bigr).
+\end{equation}
+The minimizer $\alpha_*$ is unique, with
+\[
+ 1.05542141638<\alpha_*<1.05542141640,\qquad
+ 14.8709580503<c_*<14.8709580504.
+\]
+\end{theorem}
+
+We give the equality cases explicitly. For any
+$\alpha$ in the indicated interval define, on $[-\pi,\pi]$,
+\begin{equation}\label{eq:profiles}
+\begin{aligned}
+ \psi_\alpha(\theta)&=
+ \begin{cases}
+  \cos\theta,& |\theta|\le\alpha,\\
+  \cos\alpha\,\dfrac{\cosh(k(\pi-|\theta|))}{\cosh(kL)},& |\theta|>\alpha,
+ \end{cases}\\[4pt]
+ d_\alpha(\theta)&=
+ \begin{cases}
+  \cos(a\theta)-\dfrac{\cos(a\alpha)}{\cos\alpha}\cos\theta,& |\theta|\le\alpha,\\
+  0,& |\theta|>\alpha .
+ \end{cases}
+\end{aligned}
+\end{equation}
+At $\alpha=\alpha_*$ take
+\[
+ q=-\frac{(1+k^2)\cos\alpha}{(a^2-1)\cos(a\alpha)},\qquad
+ f_*=\psi_\alpha+q d_\alpha,\qquad Z=B(\psi_\alpha,\psi_\alpha).
+\]
+Then $f_*$ is positive, neutral, nonplanar and of class $C^3$, with
+$\|D_{f_*}\|_1=Z$. For $b\in\R\setminus\{0\}$, $\theta_0\in\T$
+and $v\in\R^2$, every profile $f(\theta)=b f_*(\theta-\theta_0)+v\cdot n(\theta)$
+satisfies
+\begin{equation}\label{eq:attain}
+ \lim_{h\downarrow0}\frac{m_h(f)}{h^2\log(1/h)}
+  =K(f)=c_*\|D_f\|_1=b^2 c_* Z .
+\end{equation}
+These are precisely the nonplanar cases of equality in the angular
+inequality $K(f)\ge c_*\|D_f\|_1$. In particular,
+\[
+ 0.57132449858<Z<0.57132449860,\qquad
+ 8.4961426516<K(f_*)<8.4961426518 .
+\]
+Scaling by $b=Z^{-1/2}$ gives absolute area one.
+
+\paragraph{Equality for the sheet.}
+A priori a clamp with $K(f)>c_*\|D_f\|_1$ could still attain the
+lower bound in \eqref{eq:sandwich} by splitting the winding among
+several cones. Theorem~\ref{thm:stability} rules this out. For
+$\|D_f\|_1=1$ the excess of the lower limit over $c_*$ controls the
+squared $L^1$ distance of $D_f$ from the windings in \eqref{eq:attain}
+of area one. The power two is optimal. In particular, the first
+inequality in \eqref{eq:sandwich} is strict for every other nonplanar
+clamp. Corollary~\ref{cor:weights} gives smooth profiles for which
+the leading coefficient equals $K(f)$ even though the first inequality
+is strict. Corollary~\ref{cor:variation} shows that along every
+$H^2$-differentiable neutral path through $f_*$ the lower limit agrees
+with $K$ to second order. Whether it always equals $K$ remains open here.
+
+\subsection{Previous results and the question of the coefficient}
+
+For clamped cones, Olbermann \cite[Theorem 2.1 and Lemma 4.2]{Olb19}
+used the degree of the slope in a model with bending term
+$h^2\|D^2w\|_p^2$, obtaining order $h^{p/(p-1)}$ for $2<p<8/3$.
+In the quadratic case Conti and Dondl
+\cite[Theorem 3.1 and Remark 3.2]{CD} proved the logarithmic scaling
+for compatible, nonplanar $C^2$ data on the disk. In the notation of
+\eqref{eq:energy} their lower bound has a positive profile-dependent
+coefficient and their upper bound has coefficient $K(f)$.
+The question addressed here is how much of that coefficient can be
+retained in a lower bound for the full clamped class.
+
+The weighted determinant and the comparison with its mollification come
+from this line of work. In particular, Conti and Dondl
+\cite[Lemma 4.3 and Theorem 4.5]{CD} give a covariance identity, a
+one-step divergence formula and a telescoping argument controlling the
+sum of the $L^1$ norms of the determinant errors. For our purpose we
+need to locate the error. We estimate a primitive of the entire
+commutator, summed after division by scale, and use smooth weights
+to test the membrane strain. This permits a choice of finitely many
+centres at any fixed accuracy. The coefficient in \eqref{eq:sandwich}
+comes from integrating the bending on annuli about those centres.
+Choosing representatives consistently when clusters merge makes
+the multiplicity at most one in logarithmic radius. The transfer
+principle in Proposition~\ref{prop:transfer} retains a single test.
+Keeping all tests gives the countable decomposition in
+Proposition~\ref{prop:decomp}.
+
+There is also a one-dimensional precedent. In the small-indentation
+limit of a model for developable cones, Olbermann
+\cite[Theorems 1 and 3]{Olb16} obtains the same angular bending and
+compatibility condition with a height obstacle $f\ge1$. Trigonometric
+and hyperbolic solutions of a fourth-order equation occur on the free
+intervals. Here the area enclosed by the slope determines the
+constraint. A convex set in slope space selects its own support function,
+and the longest interval of strict separation from $f$ controls both
+contributions to the bending. The planar index and mixed-area formulas used
+in this step are classical \cite{MM00,MM06}.
+
+Centre conditions enter the nonlinear cone problems of
+Brandman, Kohn and Nguyen \cite{BKN}, Müller and Olbermann \cite{MO}
+and Figalli and Mooney \cite{FM}. Gladbach and Olbermann \cite{GO}
+obtain a sharp leading term on a sector under convexity. The confinement
+and conical Dirichlet results of Conti and Dondl
+\cite[Theorems 2.1--2.3]{CDconf} concern geometrically nonlinear
+plates. A disclination in the reference metric, as in
+\cite{Olb18,KMP}, cannot be removed by the affine change in
+\eqref{eq:energy}. The boundary conditions and energy scales for
+compressed films \cite{BCDM} and wrinkle transitions \cite{BM,Mar}
+also differ from the full conical clamp here.
+
+\section{Testing the boundary slope}\label{sec:transfer}
+
+\subsection{Recovery and the topology of convergence}
+Choose $0<r_0<R$ with $B_{r_0}\subset\Omega\subset B_R$, where balls
+without a specified centre are centred at $0$. Let $\chi$ be a smooth
+radial function with values in $[0,1]$, zero on $B_{1/2}$ and one
+outside $B_1$. For $h<r_0$ use
+\[
+ w_h=\chi(x/h)w_c,\qquad
+ U_h=Ax+\chi(x/h)(U_c-Ax).
+\]
+In $B_h$ the gradients are bounded uniformly, since $f,f'$ are bounded.
+Rescaling to $B_1$ and using $f''\in L^2$ gives
+$\int_{B_h}|D^2w_h|^2=O(1)$. The core thus costs $O(h^2)$.
+Outside it the strain vanishes, and
+\[
+ \int_{\Omega\setminus B_h}|D^2w_c|^2
+ = K(f)\log(r_0/h)+\int_{\Omega\setminus B_{r_0}}|D^2w_c|^2 .
+\]
+The last integral is bounded by $K(f)\log(R/r_0)$. This proves the
+upper bound even for domains with holes. Both displacements converge
+strongly in $W^{1,p}$ for every $1\le p<\infty$.
+
+In particular, whenever we prove the matching lower bound $K(f)$,
+the $\Gamma$-liminf and $\Gamma$-limsup at $(U_c,w_c)$ equal $K(f)$ in the
+strong $W^{1,p}\times W^{1,p}$ topology for each such $p$. Here the
+normalized functional is defined on the intersection of $\A_f$ with
+that product space and set to $+\infty$ elsewhere. The lower estimate
+applies to every converging sequence and the preceding construction
+recovers that pair. For $f\ge0$, \eqref{eq:sandwich} and these matching
+statements persist under the additional constraint $w\ge0$.
+
+\subsection{A transfer principle}
+For $\zeta\in C^\infty_c(\R^2;\R)$ fix the vector field
+\[
+ b_\zeta=D^\perp\!\left(\frac{\log|\cdot|}{2\pi}*\zeta\right),
+ \qquad D^\perp=(-\partial_2,\partial_1),\qquad
+ \curl b_\zeta=\partial_1(b_\zeta)_2-\partial_2(b_\zeta)_1=\zeta .
+\]
+It is smooth and bounded with bounded derivatives, and
+$b_\zeta(y)=O(|y|^{-1})$ at infinity, also when $\int\zeta\ne0$.
+Set
+\[
+ I_\zeta(f)=\int_{\R^2}\zeta D_f
+           =\int_\T b_\zeta(p_f)\cdot p_f'.
+\]
+The weighted Green identity holds for any closed absolutely
+continuous planar curve and any smooth one-form with the given curl. Approximate by inscribed polygons converging
+uniformly and in $W^{1,1}$. For two polygons, the $L^1$ distance of
+their windings is at most their uniform distance times the sum of
+their lengths, by triangulating the strip between corresponding edges.
+Thus the windings are Cauchy in $L^1$ and their limit agrees with the
+winding off the limiting image by homotopy invariance. The line
+integrals converge by $W^{1,1}$ convergence. In particular the same
+strip estimate holds for any two such loops $p,\tilde p$,
+\[
+ \|\wind(p,\cdot)-\wind(\tilde p,\cdot)\|_1
+ \le \|p-\tilde p\|_\infty\big(\|p'\|_1+\|\tilde p'\|_1\big).
+\]
+Taking a weight equal to one on a ball containing the curves gives
+the unweighted formula above.
+
+\begin{proposition}[Transfer of angular bounds]\label{prop:transfer}
+Suppose $I_\zeta(g)\le K(g)$ for every neutral $g\in H^2(\T)$.
+For each fixed neutral $f$, each sequence $h_j\downarrow0$ and all
+$(U_j,w_j)\in\A_f$,
+\begin{equation}\label{eq:transfer}
+ \liminf_{j\to\infty}\frac{E_{h_j}(U_j,w_j)}{h_j^2\log(1/h_j)}
+ \ \ge\ I_\zeta(f).
+\end{equation}
+\end{proposition}
+
+A constant weight sees zero by neutrality. At the other extreme,
+testing directly with the sign of the winding gives no control of
+derivatives in the membrane term. We keep the slope weight smooth
+during localization and take the supremum over weights only after
+\eqref{eq:transfer} has been proved. Sections~\ref{sec:comm}--\ref{sec:annuli}
+give the proof.
+
+\section{A summable primitive for the determinant error}\label{sec:comm}
+
+For a symmetric tensor $M$ write
+$\C M=\partial_{22}M_{11}+\partial_{11}M_{22}-2\partial_{12}M_{12}$.
+The distributional compatibility identities are
+\begin{equation}\label{eq:det}
+ \det D^2w=-\tfrac12\C(Dw\otimes Dw)=-\C E .
+\end{equation}
+Indeed $\C e(U)=0$ and the first identity follows by differentiation
+for smooth $w$. Strong local approximation in $W^{2,2}$ passes the
+quadratic expressions to the limit in $L^1$.
+
+Let $\sigma\in C^\infty_c(B_{1/2})$ be even, nonnegative and of
+integral one. Write $T_s$ for convolution with
+$\sigma_s=s^{-2}\sigma(\cdot/s)$ and $S_s=T_s^2$ for convolution
+with $\rho_s=\sigma_s*\sigma_s$. Thus $S_s$ samples only $B_s$ about
+each point. For compactly supported $w\in W^{2,2}(\R^2)$ write
+\[
+ H=D^2w,\quad p=Dw,\quad H_s=S_sH,\quad p_s=S_sp.
+\]
+All sums over $s$ use $s=2^{-m}$, $m\in\mathbb Z$.
+
+\begin{lemma}\label{lem:comm}
+For each dyadic $s$ there exists $P_s\in L^1(\R^2;\R^2)$ with
+\begin{equation}\label{eq:comm}
+ \det H_s-S_s(\det H)=\Div P_s,\qquad
+ \sum_s\left(\frac{\|P_s\|_1}{s}+s\|T_s H\|_4^2\right)
+ \le C\|H\|_2^2 .
+\end{equation}
+Both estimates also hold with $S_s=T_s$ given by a fixed real
+Schwartz kernel of integral one dilated by $s$.
+\end{lemma}
+
+The covariance and cofactor identities for one smoothing step are
+due to Conti and Dondl \cite[Lemma 4.3(i),(ii)]{CD}. Their telescoping
+formula and summability theorem \cite[Lemma 4.3(iii) and Theorem 4.5]{CD}
+bound the undivided determinant error. For the divided primitive,
+the two inputs of the polarized determinant play interchangeable
+roles. We always take the primitive on the higher frequency. This
+choice gains a derivative there and keeps the small translation
+error of the lower frequency.
+
+\begin{proof}
+Use a smooth homogeneous dyadic partition with bands
+$2^{j-1}\le|\xi|\le 2^{j+1}$. Denote the pieces of $H,p$ by
+$H^{(j)},p^{(j)}$ and put $d_j=\|H^{(j)}\|_2$. Plancherel and bounded overlap
+give $\sum_j d_j^2\le C\|H\|_2^2$ and
+$\|p^{(j)}\|_2\le C2^{-j}d_j$. By Bernstein's inequality and the
+decay of $\widehat\sigma$,
+\[
+ s^{1/2}\|T_s H\|_4
+ \le C\sum_j (s2^j)^{1/2}(1+s2^j)^{-1}d_j
+ \le C\sum_j 2^{-|m-j|/2}d_j .
+\]
+Young's inequality on $\mathbb Z$ proves the second estimate.
+
+Polarize the determinant as $\D(F,G)=\tfrac12\cof F:G$ on symmetric
+matrices. For $j\le k$, a primitive of
+$\D(S_sH^{(j)},S_sH^{(k)})-S_s\D(H^{(j)},H^{(k)})$ is
+\[
+ P_{s,jk}=\tfrac12\big[(\cof S_sH^{(j)})S_s p^{(k)}
+                            -S_s((\cof H^{(j)})p^{(k)})\big],
+\]
+since Hessian cofactors have divergence-free rows.
+With $R_sF(x,z)=F(x-z)-S_sF(x)$, linearity of the cofactor gives
+\[
+ 2P_{s,jk}(x)=-\int\rho_s(z)\big(\cof R_sH^{(j)}(x,z)\big)
+                                      R_s p^{(k)}(x,z)\dd z .
+\]
+For $F^{(j)}$ in band $j$, translation in $L^2$ and the mass-one
+identity give
+\[
+ \|R_sF^{(j)}(\cdot,z)\|_2
+ \le C(1+|z|/s)\min\{1,s2^j\}\|F^{(j)}\|_2 .
+\]
+Indeed, average the difference of translates by $z$ and $z'$ against
+$\rho_s(z')$. For this estimate and the product bound integrated
+against $|\rho_s|$, the constant may depend on
+$\int(1+|z|)^2|\rho(z)|\dd z$, also for signed kernels. Thus
+\[
+ \frac{\|P_{s,jk}\|_1}{s}
+ \le C\,2^{m-k}\min\{1,2^{j-m}\}\min\{1,2^{k-m}\}\,d_jd_k .
+\]
+The factor preceding $d_jd_k$, apart from $C$, is $2^{m-k}$ for
+$m\le j$, $2^{j-k}$ for $j<m\le k$, and $2^{j-m}$ for $m>k$.
+Its sum is at most $C(1+k-j)2^{j-k}$. This is summable in $k-j$,
+so Cauchy--Schwarz at each separation gives the required bound
+for $P_s=\sum_{j\le k}(2-\mathbf1_{j=k})P_{s,jk}$.
+The series converges absolutely in $L^1$ at each scale. The identity
+passes from finite sums to $H$ by strong $L^2$ convergence. Both
+arguments apply unchanged to the single Schwartz convolution.
+\end{proof}
+
+\section{Localization at a fine scale}\label{sec:local}
+
+\subsection{Extension and choice of scale}
+Pass to a subsequence realizing a finite lower limit $B_*$ in
+\eqref{eq:transfer}, write $T=\log(1/h)$ and suppress the sequence
+index. Subtract $Ax$ as above. In the estimates we may arrange that
+$\overline\Omega\subset B_1$ by a fixed dilation $x\mapsto\lambda x$
+with both displacements multiplied by $\lambda$. This preserves the
+squared Hessian integral and multiplies the strain norm by $\lambda$.
+We keep the original $h$ and $B_*$ throughout.
+
+Extend both displacements by \eqref{eq:clamp} outside the dilated
+domain and multiply by a fixed smooth cutoff equal to one on $B_4$
+and zero outside $B_6$. The value trace of $U$ and both traces of
+$w,Dw$ give global Sobolev functions by gluing. On $B_4$ the extended
+strain is zero outside $\Omega$. With $p,H$ referring to this extension,
+\begin{equation}\label{eq:bounds}
+ \|E\|_{L^2(B_4)}=O(h\sqrt T),\qquad
+ \|H\|_2^2=\int_\Omega |D^2w|^2\dd x+O(1)=O(T).
+\end{equation}
+Indeed the exterior is separated from $0$. All unqualified spatial
+norms in this argument are on $\R^2$. Passing to a further subsequence,
+$\|H\|_2^2/T\to B_0\le B_*$.
+
+Fix $0<\ell<u<v<z<1$. We shall count annuli of inner radii
+$h^u\le r\le h^\ell$. There are $(z-v)T/\log 2+O(1)$ dyadic lengths
+in $[h^z,h^v]$. By \eqref{eq:comm} one such length $s$ satisfies
+\begin{equation}\label{eq:good}
+ s^{-1}\|P_s\|_1+s\|T_s H\|_4^2\le C_0 .
+\end{equation}
+Here $C_0$ may depend on the fixed exponents and the energy bound.
+For every radius in the counting interval,
+$s/r\le h^{v-u}$ and $hT/s\le h^{1-z}T$. Both tend to zero.
+
+\subsection{Moving the derivatives onto a smooth test}
+For a smooth cutoff $\eta$ supported in $B_2$, put
+\[
+ J_h(\eta)=\int_{\R^2}\eta\,\zeta(p_s)\det H_s\dd x.
+\]
+Allow a fixed cutoff, or
+$\eta(x)=\eta_{\rm ref}((x-x_0)/r)$ for a fixed compactly
+supported smooth function $\eta_{\rm ref}$, with $r$ as above and
+$\supp\eta\subset B_2$. Use $r=1$ for a fixed cutoff. Uniformly in
+the allowed centres and radii,
+\begin{equation}\label{eq:weighted}
+ J_h(\eta)=-\int\eta\,P_s\cdot D_x(\zeta(p_s))\dd x+o(1).
+\end{equation}
+The distinction from the estimate in
+\cite[Section 6, (6.2)--(6.6)]{CD} matters here. For a bounded weight
+cut off by an indicator, placing both derivatives on the smoothing
+kernel costs $s^{-2}$. At the fine scales needed here we can afford
+only one power of $s^{-1}$ up to logarithms.
+
+Indeed, in the divergence term of \eqref{eq:comm}, differentiating
+$\eta$ costs $O(s/r)$ by \eqref{eq:good}. For the other term put
+$G=\eta\zeta(p_s)$. Product and chain rules give
+\[
+ \|D^2G\|_2
+ \le C_\zeta\left(\frac{1}{r}+\frac{\sqrt T}{r}
+                       +\frac{C_0}{s}+\frac{\sqrt T}{s}\right).
+\]
+The four terms use respectively $\|D^2\eta\|_2\le C/r$,
+$\|D\eta\|_\infty\|H_s\|_2$, $\|H_s\|_4^2\le\|T_s H\|_4^2$ and
+$\|DH_s\|_2\le C\sqrt T/s$. By evenness and compact support,
+$S_sG$ is a test in $B_3$ for small $h$. Thus \eqref{eq:det} gives
+\[
+ \left|\int G S_s(\det H)\right|
+ =\left|\int (S_sG)\det H\right|
+ \le C h\sqrt T\,\|D^2G\|_2=O(hT/s)=o(1).
+\]
+This proves \eqref{eq:weighted}.
+
+Take a nonincreasing radial cutoff $0\le\eta_0\le1$, equal to one
+on $B_{3/2}$ and supported in $B_2$. Then
+\begin{equation}\label{eq:stokes}
+ J_h(\eta_0)\longrightarrow I_\zeta(f).
+\end{equation}
+In fact, the pullback of $b_\zeta\cdot\dd p$ by $p_s$ has exterior
+derivative $\zeta(p_s)\det H_s\dd x_1\wedge\dd x_2$. By Stokes'
+theorem, for a radial cutoff,
+\[
+ J_h(\eta_0)=\int_0^\infty -\eta_0'(\rho)
+       \int_\T b_\zeta(p_s(\rho n))\cdot\partial_\theta p_s(\rho n)
+       \dd\theta\dd\rho .
+\]
+On the transition annulus $p_s\to p_f$ strongly in $W^{1,2}$.
+Indeed, the data are fixed on a larger annulus and $S_s$ is a local
+approximation to the identity there.
+The weight $-\eta_0'$ has integral one, proving \eqref{eq:stokes}.
+
+\subsection{Finitely many squares}
+Tile the plane by squares $Q$ of side $s$. For fixed $\delta>0$
+mark those meeting $B_2$ for which $s\sup_Q|H_s|>\delta$.
+Let $Q^+$ be the concentric square of side $3s$. Since
+$H_s=T_s(T_s H)$, Hölder's inequality gives
+$s\sup_Q|H_s|\le Cs^{1/2}\|T_s H\|_{L^4(Q^+)}$. Bounded overlap gives
+\begin{equation}\label{eq:squares}
+ \sum_Q(s\sup_Q|H_s|)^4\le C s^2\|T_s H\|_4^4\le C C_0^2 .
+\end{equation}
+Thus there are at most $C C_0^2\delta^{-4}$ marks. For small $h$
+all their centres lie in $B_{5/4}$. Indeed outside $B_{9/8}$,
+$s|H_s(x)|\le C\|H\|_{L^2(B_s(x))}$ tends uniformly to zero by
+absolute continuity of the integral for the fixed exterior field.
+
+Let $0\le\eta_i\le1$ be a bounded number of cutoffs of the allowed
+type with disjoint supports in $B_{3/2}$, summing to one on the
+marked squares. Then
+\begin{equation}\label{eq:local}
+ \left|I_\zeta(f)-\sum_i J_h(\eta_i)\right|
+ \le C_0\delta\|D\zeta\|_\infty+o(1).
+\end{equation}
+Indeed, subtract the formulas \eqref{eq:weighted} before taking
+absolute values. The weight $\eta_0-\sum_i\eta_i$ has modulus at
+most one and vanishes on every marked square. On the remaining
+part of $B_2$ we have $|D_x(\zeta(p_s))|\le\delta\|D\zeta\|_\infty/s$.
+Now use \eqref{eq:good} and \eqref{eq:stokes}. The error proportional
+to $\delta$ is independent of the number of cutoffs.
+
+\section{Counting annuli and identifying the limits}\label{sec:annuli}
+
+\subsection{One unit of logarithmic radius}
+At fixed $\delta$ take a subsequence with a fixed number $N$ of
+marked centres $x_i=x_{i,h}$, and label them from $1$ to $N$.
+If $N=0$, \eqref{eq:local} applies with the empty sum.
+Otherwise put $r=\ee^{-t}$, $\ell T\le t\le uT$. From this interval
+remove the windows
+\[
+  \big|t-\log(1/|x_i-x_j|)\big|\le\sqrt T,\qquad i<j.
+\]
+The remaining set $G_h$ has length $(u-\ell)T-o(T)$, since the loss
+is at most $2\binom N2\sqrt T$. Write $\Lambda=\ee^{\sqrt T}$. At any
+retained time each pair has distance below $r/\Lambda$ or above $\Lambda r$.
+The first alternative defines equivalence classes by the triangle
+inequality, for $\Lambda^2>2$. Use the least index of each class as its
+representative and denote the set of these indices by $R(t)$.
+For all real $t$ put $A_i(t)=\{x:\ee^{-t}<|x-x_i|<\ee^{1-t}\}$.
+Set
+\[
+ F_h(t)=\sum_{i\in R(t)}\int_{A_i(t)}|H|^2\dd x,\qquad t\in G_h.
+\]
+Disjointness at one time alone would not control how often a point
+is counted as the groups change. The least-index choice gives
+\begin{equation}\label{eq:count}
+ \int_{G_h}F_h(t)\dd t\le \|H\|_2^2 .
+\end{equation}
+
+Fix a point $x$ in two representative annuli at retained times
+$t\le t'$, with radii $r\ge r'$. If the indices $i,j$ differ,
+$d=|x_i-x_j|<2\ee r<\Lambda r$ for large $T$, so $d<r/\Lambda$.
+Thus $i<j$ by minimality at $t$. Index $i$ is still available at
+$t'$, even if it no longer represents a group. Since $j$ represents
+its group at $t'$, we must have $d>\Lambda r'$. This gives $r'<r/\Lambda^2$ and
+\[
+ |x-x_i|\le d+|x-x_j|<r/\Lambda+\ee r/\Lambda^2<r ,
+\]
+a contradiction. For a single index, the possible times form a
+subset of $(-\log|x-x_i|,1-\log|x-x_i|)$ of length at most one
+(and are empty if $x=x_i$). Tonelli's theorem gives \eqref{eq:count}.
+
+
+\subsection{Control on the neighbouring annuli}
+The estimate at one radius must also give compactness after
+rescaling on the whole punctured plane. Introduce
+\[
+ G_h^*(t)=\sum_{i=1}^N\sum_{m\in\mathbb Z}\ee^{-|m|/2}
+             \int_{A_i(t-m)}|H|^2\dd x .
+\]
+The single-centre time bound and summability of the weights give
+$\int_{G_h}G_h^*\le CN\|H\|_2^2$. For fixed $\varepsilon>0$ choose
+$t_h\in G_h$ by averaging the sum, so that
+\begin{equation}\label{eq:select}
+ F_h(t_h)+\varepsilon G_h^*(t_h)
+ \le (1+CN\varepsilon)\frac{\|H\|_2^2}{|G_h|}+o(1).
+\end{equation}
+Take a subsequence with the same representative indices. With
+$r=\ee^{-t_h}$ set $\eta_i(x)=\eta((x-x_i)/r)$ for each representative,
+where $\eta$ is smooth, radial, nonincreasing, one on $B_1$ and
+zero outside $B_{\ee}$. A marked square lies within
+$r/\Lambda+\sqrt2s=o(r)$ of its representative. Distinct representatives
+are more than $\Lambda r$ apart. Since $r\to0$ and $x_i\in B_{5/4}$, these
+cutoffs satisfy the hypotheses of \eqref{eq:local}.
+
+\subsection{A developable limit on the punctured plane}
+For a representative $i$ let
+\[
+ v_{i,h}(y)=r^{-1}w(x_i+ry)-c_{i,h}\cdot y-b_{i,h},
+\]
+where the averages of the function and its gradient on
+$\mathcal R=\{1<|y|<\ee\}$ are zero. On any fixed connected annulus
+$\{\ee^{-M}<|y|<\ee^{M+1}\}$, \eqref{eq:select} bounds the squared
+Hessian integral by summing finitely many rings. Poincaré's inequality
+with normalization on $\mathcal R$ and Rellich compactness yield, diagonally
+and simultaneously for these indices,
+\[
+ v_{i,h}\rightharpoonup v_i\quad\text{in }W^{2,2}_{\loc}(\R^2\setminus\{0\}),
+ \qquad v_{i,h}\to v_i\quad\text{in }W^{1,2}_{\loc}(\R^2\setminus\{0\}).
+\]
+In particular, for all $m\in\mathbb Z$,
+\begin{equation}\label{eq:growth}
+ \int_{\ee^m<|y|<\ee^{m+1}} |D^2v_i|^2\dd y
+ \le C_{\delta,\varepsilon}\ee^{|m|/2},
+\end{equation}
+with dependence on the fixed exponents understood.
+
+On every compact subset of the rescaled plane, including those
+containing $0$, the original rescaled strain $E(x_i+r\,\cdot)$
+has $L^2$ norm at most $Ch\sqrt T/r=o(1)$. Indeed the physical
+set lies in $B_4$ for small $h$. Subtraction of an affine function
+preserves the Hessian, so in the rescaled variables
+\[
+ -\tfrac12\C_y(Dv_{i,h}\otimes Dv_{i,h})
+ =\det D^2v_{i,h}=-\C_y\big(E(x_i+r\,\cdot)\big).
+\]
+The strain on the right is computed before the affine subtraction.
+Off $0$ the adjusted gradient products converge strongly in
+$L^1_{\loc}$. By \eqref{eq:det} we obtain $\det D^2v_i=0$ almost
+everywhere there.
+
+\paragraph{Why the rulings are radial.}
+A developable graph on an annulus can have parallel rulings. We show
+that \eqref{eq:growth} excludes this possibility at a nonflat point,
+meaning a point where $Dv_i$ is not locally constant.
+On $A_R=\{R^{-1}<|y|<R\}$, $R>1$, we have $v_i\in W^{2,2}(A_R)$
+and $\operatorname{rank}D^2v_i\le1$ almost everywhere.
+By Jerrard and Pakzad \cite[Theorem 4 and Definitions 1.3, 1.4, 1.6]{JP}
+the gradient is continuous. In their stratification
+points of the open stratum $F_0$ have locally constant gradient.
+At every nonflat point the theorem therefore gives constancy along
+the connected component through that point of a line intersected
+with $A_R$.
+
+Let $R\to\infty$ and pass to a limiting direction at the chosen
+point. The segment from that point to any other point in its limiting
+component stays a positive distance from $0$. Approximate this segment
+along the selected lines and use continuity. Thus the gradient is
+constant on a full line avoiding $0$ or on a radial half-line.
+This reasoning never passes through the puncture.
+
+Suppose a nonflat point has a full ruling
+$\{y:\nu\cdot y=d\}$ with $|\nu|=1$, $d>0$.
+In the connected half-plane $\nu\cdot y>0$, the gradient is
+nonconstant and takes uncountably many values. Only countably many
+values can occur on open flat patches by second countability.
+Choose another nonflat point there with different gradient. A radial
+ray through it would hit the first line, as would any nonparallel
+full line. We are left with two parallel lines a distance $b>0$
+apart with gradient values $p_1,p_2$ satisfying $a_0=|p_1-p_2|>0$.
+For longitudinal coordinate in $[R,2R]$ measured along their common
+direction from the perpendicular axis through $0$, join the lines
+by perpendicular segments. Absolute continuity on almost every
+segment, continuity at the endpoints and Cauchy--Schwarz give
+\[
+ \int_{\text{resulting strip}}|D^2v_i|^2\dd y
+ \ge R a_0^2/b.
+\]
+For large $R$ the strip is in $\{R\le|y|\le3R\}$, where
+\eqref{eq:growth} gives $O(\sqrt R)$, a contradiction. Every
+nonflat point has a radial ruling. On a ray consisting only of flat
+points the gradient is locally constant and hence constant as well.
+
+\paragraph{Angular form and neutrality.}
+Write $Dv_i(y)=p(\theta)$ temporarily. Restricting to almost every
+circle of a fixed annulus gives $p\in H^1(\T;\R^2)$.
+Symmetry of $|y|^{-1}p'\otimes\tau$ implies $p'\cdot n=0$.
+Thus $g=p\cdot n$ has $g'=p\cdot\tau$, so $g\in H^2(\T)$,
+$p=p_g$, and
+\begin{equation}\label{eq:cone}
+ \int_{1<|y|<\ee}|D^2v_i|^2\dd y=K(g).
+\end{equation}
+
+A zero determinant off $0$ alone would allow nonzero signed area. Test the rescaled identity on the full plane
+\emph{before} taking the limit, using the radial $\eta$ chosen after
+\eqref{eq:select}. The strain estimate shows that the pairing tends
+to zero. In the gradient expression only $\supp D^2\eta$ enters,
+so strong convergence away from $0$ suffices. The radial and
+tangential eigenvalues of $\cof D^2\eta$ are $\eta'/\rho$ and
+$\eta''$. Therefore
+\[
+ 0=-\frac12\int_0^\infty\int_\T
+      \big(\eta'(\rho)g^2+\rho\eta''(\rho)(g')^2\big)
+                \dd\theta\dd\rho
+   =\tfrac12 B(g,g),
+\]
+since $\int_0^\infty\eta'=-1$ and $\int_0^\infty \rho\eta''=1$.
+No value of $v_i$ at $0$ enters this proof of neutrality.
+
+\subsection{Restoring the slope translations}
+Return to $p=Dw$ on the physical plane. On the rescaled transition
+annulus $\mathcal R$, translation in $L^2$ gives
+\[
+ \|p_s(x_i+r\,\cdot)-p(x_i+r\,\cdot)\|_{L^2(\mathcal R)}
+ \le C(s/r)\|H\|_2=o(1).
+\]
+The rescaled derivatives $rH_s(x_i+r\,\cdot)$ are bounded in
+$L^2(\mathcal R)$. Indeed the convolution in rescaled coordinates has radius $s/r=o(1)$,
+and \eqref{eq:select} controls the rescaled Hessian on a fixed larger
+annulus. Hence the
+smoothed gradients minus $c_{i,h}$ converge strongly in $L^2(\mathcal R)$
+and weakly in $W^{1,2}(\mathcal R)$ to $p_g$.
+
+Pass to a subsequence on which each $c_{i,h}$ either converges to
+$c_i$ or tends to infinity in norm. In the first case put
+$g_i=g+c_i\cdot n$. This restores the slope translation and preserves
+neutrality and $K$. In the circle formula for \eqref{eq:stokes},
+now centred at $x_i$ and rescaled by $r$, the primitives converge
+strongly in $L^2(\mathcal R)$ and the angular derivatives weakly. Thus
+$J_h(\eta_i)\to I_\zeta(g_i)$. In the second case the smoothed
+gradients escape to infinity in measure on $\mathcal R$. Boundedness and
+decay of $b_\zeta$ give strong $L^2$ convergence of the primitives
+to zero. Then $J_h(\eta_i)\to0$ and we omit this index.
+
+We have obtained a finite list, possibly empty, satisfying
+\[
+ \left|I_\zeta(f)-\sum_i I_\zeta(g_i)\right|
+       \le C_0\delta\|D\zeta\|_\infty,\qquad
+ \sum_i K(g_i)\le(1+CN\varepsilon)\frac{B_0}{u-\ell}.
+\]
+The first estimate follows from \eqref{eq:local}, the second from
+\eqref{eq:cone}, weak lower semicontinuity on the finite family and
+\eqref{eq:select}. The choices of scales, centres and subsequences
+precede the choice of $\zeta$. The same list works for every fixed
+smooth compactly supported test.
+
+Under the hypothesis of Proposition~\ref{prop:transfer},
+$I_\zeta(g_i)\le K(g_i)$ for each retained index. Let
+$\varepsilon\downarrow0$ at fixed $\delta$ and exponents, then
+$\delta\downarrow0$, and finally $u-\ell\uparrow1$, choosing
+$u<v<z<1$ anew for each interval. The resulting bound
+$I_\zeta(f)\le B_0\le B_*$ proves \eqref{eq:transfer}.
+\hfill$\square$
+
+
+\section{The sharp angular inequality}\label{sec:angular}
+
+We now prove, for every neutral $f\in H^2(\T)$,
+\begin{equation}\label{eq:angular}
+                     K(f)\ge c_*\|D_f\|_1 .
+\end{equation}
+For comparison, if $P=\int_\T|p_f'|$ is the length of the loop,
+the Banchoff--Pohl inequality \cite{BP} and Cauchy--Schwarz give
+\[
+ 4\pi\int_{\R^2}|D_f|^2\le P^2\le 2\pi K(f).
+\]
+Since the winding is integral, this gives the coefficient $2$ for
+general loops. The improvement in \eqref{eq:angular} comes from the
+prescribed tangent direction $p_f'=\kappa_f\tau$ and zero signed area.
+
+\subsection{The positive winding region}
+If $f$ has mean zero, neutrality implies by Fourier expansion that
+only the first harmonics occur. Then $p_f$ is constant and both sides
+of \eqref{eq:angular} vanish. Otherwise we may take the mean positive. Replacing $f(\theta)$ by
+$-f(\theta+\pi)$ changes the sign of the mean and merely shifts the
+parametrization of the loop. We always use this convention in
+forming $C_f$ for a nonplanar profile. Put
+\[
+ C_f=\bigcap_{\theta\in\T}\{y\in\R^2:y\cdot n(\theta)\le f(\theta)\}.
+\]
+In the terminology of convex geometry $p_f$ parametrizes a plane
+hedgehog. The following index formula and description of its convex
+interior are due in the smooth case to Martinez-Maure
+\cite[Theorem 1 and Corollary 1, pp.~241--242]{MM00}.
+We give the argument at the regularity needed here.
+
+For $y$ off the loop let $F=f-y\cdot n$. In complex notation
+$p_f-y=\ee^{i\theta}(F+iF')$. A zero of $F$ is simple, since
+$F=F'=0$ would put $y$ on the loop. There are finitely many zeros
+by compactness. Each upward zero crosses the positive imaginary
+axis of $F+iF'$ clockwise, since the real part changes from
+negative to positive while $F'>0$. The downward zeros are equally
+numerous. The factor $\ee^{i\theta}$ contributes one turn, whence
+\[
+ D_f(y)=1-\tfrac12\#\{\theta\in\T:F(\theta)=0\}.
+\]
+Since $F$ has positive mean, winding one is equivalent to $F>0$
+everywhere. These strict inequalities describe the interior of $C_f$.
+An equality for a point of $C_f$ gives $F'=0$ at a minimum and puts
+the point on the loop. All remaining winding values are nonpositive.
+Thus neutrality implies
+\begin{equation}\label{eq:body}
+                     \|D_f\|_1=2|C_f|.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+% Cubic Hermite arcs of p_f, using p_f' = kappa_f tau at the nodes.
+% Each panel uses an isotropic scale. The cusp parameters are nodes.
+\begin{tikzpicture}[line width=.85pt,line join=round,font=\small]
+\begin{scope}[x=3.10cm,y=3.10cm]
+\path[draw=positive,fill=positive!15] (1.00000,0.00000)
+  .. controls (0.84625,0.08709) and (0.71688,0.13493) .. (0.60893,0.16302)
+  .. controls (0.50098,0.19112) and (0.41424,0.19925) .. (0.34372,0.19882)
+  .. controls (0.27320,0.19838) and (0.21882,0.18922) .. (0.17566,0.17741)
+  .. controls (0.13251,0.16561) and (0.10055,0.15106) .. (0.07581,0.13664)
+  .. controls (0.05107,0.12222) and (0.03354,0.10785) .. (0.02033,0.09457)
+  .. controls (0.00713,0.08128) and (-0.00174,0.06904) .. (-0.00815,0.05788)
+  .. controls (-0.01456,0.04672) and (-0.01851,0.03662) .. (-0.02104,0.02715)
+  .. controls (-0.02356,0.01769) and (-0.02466,0.00884) .. (-0.02466,0.00000)
+  .. controls (-0.02466,-0.00884) and (-0.02356,-0.01769) .. (-0.02104,-0.02715)
+  .. controls (-0.01851,-0.03662) and (-0.01456,-0.04672) .. (-0.00815,-0.05788)
+  .. controls (-0.00174,-0.06904) and (0.00713,-0.08128) .. (0.02033,-0.09457)
+  .. controls (0.03354,-0.10785) and (0.05107,-0.12222) .. (0.07581,-0.13664)
+  .. controls (0.10055,-0.15106) and (0.13251,-0.16561) .. (0.17566,-0.17741)
+  .. controls (0.21882,-0.18922) and (0.27320,-0.19838) .. (0.34372,-0.19882)
+  .. controls (0.41424,-0.19925) and (0.50098,-0.19112) .. (0.60893,-0.16302)
+  .. controls (0.71688,-0.13493) and (0.84625,-0.08709) .. (1.00000,0.00000) -- cycle;
+\path[draw=negative,fill=orange!16] (1.00000,0.00000)
+  .. controls (1.07041,0.03988) and (1.14583,0.08841) .. (1.21896,0.14227)
+  .. controls (1.29209,0.19613) and (1.36283,0.25525) .. (1.42531,0.31395)
+  .. controls (1.48778,0.37265) and (1.54193,0.43082) .. (1.58461,0.48177)
+  .. controls (1.62728,0.53273) and (1.65847,0.57635) .. (1.67825,0.60670)
+  .. controls (1.69804,0.63704) and (1.70647,0.65401) .. (1.70647,0.65401)
+  .. controls (1.70647,0.65401) and (1.69880,0.63837) .. (1.68754,0.60691)
+  .. controls (1.67627,0.57544) and (1.66150,0.52816) .. (1.64747,0.46802)
+  .. controls (1.63345,0.40788) and (1.62024,0.33493) .. (1.61101,0.25478)
+  .. controls (1.60179,0.17462) and (1.59659,0.08733) .. (1.59659,0.00000)
+  .. controls (1.59659,-0.08733) and (1.60179,-0.17462) .. (1.61101,-0.25478)
+  .. controls (1.62024,-0.33493) and (1.63345,-0.40788) .. (1.64747,-0.46802)
+  .. controls (1.66150,-0.52816) and (1.67627,-0.57544) .. (1.68754,-0.60691)
+  .. controls (1.69880,-0.63837) and (1.70647,-0.65401) .. (1.70647,-0.65401)
+  .. controls (1.70647,-0.65401) and (1.69804,-0.63704) .. (1.67825,-0.60670)
+  .. controls (1.65847,-0.57635) and (1.62728,-0.53273) .. (1.58461,-0.48177)
+  .. controls (1.54193,-0.43082) and (1.48778,-0.37265) .. (1.42531,-0.31395)
+  .. controls (1.36283,-0.25525) and (1.29209,-0.19613) .. (1.21896,-0.14227)
+  .. controls (1.14583,-0.08841) and (1.07041,-0.03988) .. (1.00000,0.00000) -- cycle;
+\node[positive] at (.405,0) {$+1$};
+\node[negative] at (1.365,0) {$-1$};
+\fill[black] (1,0) circle[radius=1.35pt];
+\node at (.84,-.773) {$p_{f_*}$};
+\end{scope}
+\begin{scope}[shift={(10.31cm,0)},x=1.91cm,y=1.91cm]
+\path[draw=positive,fill=positive!15] (1.09482,0.00000)
+  .. controls (0.97034,0.04429) and (0.83361,0.08320) .. (0.68876,0.11334)
+  .. controls (0.54390,0.14347) and (0.39095,0.16480) .. (0.23513,0.17547)
+  .. controls (0.07931,0.18614) and (-0.07931,0.18614) .. (-0.23513,0.17547)
+  .. controls (-0.39095,0.16480) and (-0.54390,0.14347) .. (-0.68876,0.11334)
+  .. controls (-0.83361,0.08320) and (-0.97034,0.04429) .. (-1.09482,0.00000)
+  .. controls (-0.97034,-0.04429) and (-0.83361,-0.08320) .. (-0.68876,-0.11334)
+  .. controls (-0.54390,-0.14347) and (-0.39095,-0.16480) .. (-0.23513,-0.17547)
+  .. controls (-0.07931,-0.18614) and (0.07931,-0.18614) .. (0.23513,-0.17547)
+  .. controls (0.39095,-0.16480) and (0.54390,-0.14347) .. (0.68876,-0.11334)
+  .. controls (0.83361,-0.08320) and (0.97034,-0.04429) .. (1.09482,0.00000) -- cycle;
+\foreach \sign in {1,-1}{
+  \begin{scope}[xscale=\sign]
+  \path[draw=negative,fill=orange!16] (1.09482,0.00000)
+  .. controls (1.24364,0.05295) and (1.37483,0.11355) .. (1.48456,0.17425)
+  .. controls (1.59429,0.23496) and (1.68255,0.29563) .. (1.74951,0.34854)
+  .. controls (1.81646,0.40146) and (1.86217,0.44649) .. (1.89045,0.47755)
+  .. controls (1.91873,0.50861) and (1.92969,0.52563) .. (1.92969,0.52563)
+  .. controls (1.92969,0.52563) and (1.92130,0.51250) .. (1.90942,0.48668)
+  .. controls (1.89753,0.46086) and (1.88222,0.42235) .. (1.86787,0.37385)
+  .. controls (1.85352,0.32534) and (1.84020,0.26687) .. (1.83093,0.20289)
+  .. controls (1.82167,0.13891) and (1.81650,0.06947) .. (1.81650,0.00000)
+  .. controls (1.81650,-0.06947) and (1.82167,-0.13891) .. (1.83093,-0.20289)
+  .. controls (1.84020,-0.26687) and (1.85352,-0.32534) .. (1.86787,-0.37385)
+  .. controls (1.88222,-0.42235) and (1.89753,-0.46086) .. (1.90942,-0.48668)
+  .. controls (1.92130,-0.51250) and (1.92969,-0.52563) .. (1.92969,-0.52563)
+  .. controls (1.92969,-0.52563) and (1.91873,-0.50861) .. (1.89045,-0.47755)
+  .. controls (1.86217,-0.44649) and (1.81646,-0.40146) .. (1.74951,-0.34854)
+  .. controls (1.68255,-0.29563) and (1.59429,-0.23496) .. (1.48456,-0.17425)
+  .. controls (1.37483,-0.11355) and (1.24364,-0.05295) .. (1.09482,0.00000) -- cycle;
+  \fill[black] (1.09482,0) circle[radius=1.35pt];
+  \node[negative] at (1.55,0) {$-1$};
+  \end{scope}
+}
+\node[positive] at (0,0) {$+1$};
+\node at (0,-1.255) {$p_{f_2}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Slope loops for the extremizer in \eqref{eq:attain} and the
+twofold profile of Section~\ref{sec:twofold}, drawn at different scales.
+Each number gives the winding in that region. At each marked vertex
+the loop leaves the boundary of the convex interior and returns to the
+same vertex.}
+\label{fig:slopes}
+\end{figure}
+
+If $|C_f|=0$, \eqref{eq:angular} is immediate. In fact $K(f)>0$
+implies $\|D_f\|_1>0$. We record the reason here since we will
+need its extension to countably many loops. The equal-velocity
+argument is due to Conti and Dondl
+\cite[Lemma 5.2(i), Step 1]{CD} for a smooth slope loop.
+For absolutely continuous loops of the form $p_g$, it works
+simultaneously for any countable family, as follows.
+
+For any pair of loops, including a loop paired with itself, consider
+two differentiability parameters with equal image and nonparallel
+nonzero velocities. They form an isolated zero of the difference
+map in the two parameters, since its derivative there is invertible.
+Such pairs are countable. For parallel velocities the parameters
+agree modulo $\pi$. For either shift $0$ or $\pi$ the difference of
+the shifted parametrizations has derivative zero almost everywhere
+on its zero set. Thus the two velocities agree in orientation and
+magnitude there. The exceptional parameter-null sets and the
+zero-speed sets have $\HH^1$-null images by the one-dimensional
+area formula. Taking countably many unions proves that at
+$\HH^1$-almost every image point all contributing velocities agree.
+
+For one loop of positive length the oriented integration measure is
+therefore nonzero. Its density on the image is a sum of unit velocities
+with no cancellation. If the winding vanished almost everywhere,
+Green's formula against smooth compactly supported one-forms would
+make this measure zero, a contradiction.
+
+\subsection{Support function and excess}
+Suppose $|C_f|>0$. The body is compact since $f$ is bounded.
+Write
+\[
+ s_0(\theta)=\max_{y\in C_f}y\cdot n(\theta),\qquad d_0=f-s_0\ge0.
+\]
+An interval on which $s_0<f$ will be called a gap when it is a
+connected component of that open set. We first justify the regularity
+and the splitting at all gaps, including possible accumulations.
+
+At a contact direction $s_0=f$ the supporting point is unique.
+Indeed a maximizing $y$ has components $f,f'$ in the moving frame
+by differentiating at the minimum of $f-y\cdot n$. Each boundary
+point has some active defining inequality by compactness of $\T$.
+A nontrivial straight face would have an active normal at a relative
+interior point, and that normal would support the entire face.
+This contradicts uniqueness at contact. Thus every direction has a
+unique supporting point, continuous in the direction by compactness.
+The two difference quotients obtained by using the maximizers at
+$\theta$ and $\theta+t$ show that $s_0\in C^1$ and the maximizing
+point is $p_{s_0}=s_0n+s_0'\tau$.
+
+At any boundary point $y$ the cone of supporting normals is generated
+by the active defining normals. In fact an interior ball with centre
+$y_0$ and radius $\sigma>0$ gives $(y-y_0)\cdot n\ge\sigma$ for
+every active normal. Their positive hull is closed and has angular
+width strictly less than $\pi$. If a supporting normal lay outside
+this hull, separation would give a direction increasing the
+supporting functional and nonpositive on the active normals.
+Perturbing it slightly towards $y_0$ makes all active inequalities
+strictly decrease. Continuity gives the same sign in a neighbourhood
+of the active set and uniform slack on the complement, so a short
+step is feasible, a contradiction.
+
+The extreme normal rays are therefore active. A noncontact direction
+is interior to the normal cone of its supporting point, so that
+point is locally constant as the direction varies. It is constant
+on each gap $J$, which has length less than $\pi$, and
+$s_0''=-s_0$ there. On the closed contact set we have $s_0'=f'$.
+For an interval meeting that set, split at the first and last
+contacts. The increment of $s_0'$ between these contacts is bounded
+by the integral of $|f''|$ between them. The two end increments are
+bounded by their lengths times $\|s_0\|_\infty$. This proves absolute
+continuity of $s_0'$ and hence $s_0\in H^2$, with $s_0''=f''$
+almost everywhere on the contact set.
+
+The area form and its polarization are $B(s_0,s_0)/2$ and $B/2$
+in our convention \cite[Theorem 4.17 and Corollary 4.18]{MM06}.
+For the area identity one can smooth $s_0$ by circular convolution
+with nonnegative approximate identities and add a vanishing positive
+constant. The resulting support functions have positive curvature
+radius, and Green's formula along their support parametrizations
+passes to the limit by $H^2$ convergence and continuity of convex
+area under Hausdorff convergence. Here $\kappa_{s_0}\ge0$ follows
+also by twice differentiating at almost every direction the support
+inequality $s_0(\phi)\ge p_{s_0}(\theta)\cdot n(\phi)$ at
+$\phi=\theta$.
+
+Since $\kappa_{s_0}=0$ on the gaps and $d_0=0$ on contact, integration
+by parts gives $B(s_0,d_0)=0$. Also $\kappa_{d_0}=0$ almost everywhere
+on contact. Thus $\kappa_{s_0}\kappa_{d_0}=0$ almost everywhere on
+$\T$. Combining the two orthogonality relations with neutrality gives
+\begin{equation}\label{eq:split}
+ \begin{aligned}
+ Z_f:=2|C_f|&=B(s_0,s_0)=\int_\T(d_0'^2-d_0^2)>0,\\
+ K(f)&=K(s_0)+\sum_J\int_J(d_0+d_0'')^2 .
+ \end{aligned}
+\end{equation}
+Each $d_0|_J$ has both value and derivative zero at the endpoints
+and belongs to $H^2_0(J)$. There is at least one gap by
+\eqref{eq:split}. The gap lengths are summable, so a longest one exists. Rotate it to $J_0=(-\alpha,\alpha)$.
+The same angle will control the two terms in \eqref{eq:split}.
+
+\subsection{Bending on the contact set}
+Write $\psi=\psi_\alpha$ and $d=d_\alpha$ as in \eqref{eq:profiles}.
+The equation for $k$ ensures the $C^1$ join of $\psi$. Thus
+$\kappa_\psi=0$ in $J_0$ and $\kappa_\psi=(1+k^2)\psi$ on its
+complement. In particular
+$B(\psi,\psi)=(1+k^2)\int_{\T\setminus J_0}\psi^2>0$.
+The planar Minkowski mixed-area inequality
+\cite[Theorem 5.1(ii)]{MM06} takes the form
+\[
+ B(s_0,s_0)B(\psi,\psi)\le B(s_0,\psi)^2 .
+\]
+For a direct proof, Fourier expansion shows that $B$ has just one
+positive direction, the constants, and kernel spanned by the first
+harmonics. Subtracting the $B$-projection of $s_0$ onto $\psi$
+leaves a vector of nonpositive square. Otherwise its span with
+$\psi$ would be positive definite of dimension two.
+
+As $\kappa_{s_0}=0$ on $J_0$, ordinary Cauchy--Schwarz gives the
+opposite estimate
+\[
+ B(s_0,\psi)^2
+ =\left(\int_{\T\setminus J_0}\kappa_{s_0}\psi\right)^2
+ \le K(s_0)\frac{B(\psi,\psi)}{1+k^2}.
+\]
+Combining the two inequalities gives $K(s_0)\ge(1+k^2)Z_f$.
+
+
+\subsection{Bending on the gaps}
+Translate a gap to the centre of $J_0$ and extend by zero. The two
+clamped traces ensure that the extension belongs to $H^2_0(J_0)$.
+We claim that
+\begin{equation}\label{eq:clamped}
+ \min_{0\ne u\in H^2_0(-\alpha,\alpha)}
+ \frac{\displaystyle\int_{-\alpha}^{\alpha}(u''+u)^2}
+      {\displaystyle\int_{-\alpha}^{\alpha}(u'^2-u^2)}
+ =a^2-1 .
+\end{equation}
+Indeed, in the Dirichlet sine basis the denominator and numerator
+have weights $\mu_j-1$ and $(\mu_j-1)^2$, respectively, where
+$\mu_j=(j\pi/(2\alpha))^2$ and $\mu_1>1$. The denominator is
+positive and the numerator controls the $H^2$ norm. Normalize the
+denominator to one. Weak compactness in $H^2_0$ and strong $H^1$
+compactness give a minimizer with quotient $\lambda>0$.
+The Euler equation in distributions is
+\[
+ (\partial_\theta^2+1)(\partial_\theta^2+1+\lambda)u=0.
+\]
+Its solutions are smooth. Set $a=\sqrt{1+\lambda}>1$. Reflection
+preserves the equation and the clamped boundary conditions.
+On the even span of $\cos\theta,\cos(a\theta)$ and the odd span
+of $\sin\theta,\sin(a\theta)$ the two boundary determinants are,
+up to sign,
+\[
+ \sin\alpha\cos(a\alpha)-a\cos\alpha\sin(a\alpha),
+ \qquad a\sin\alpha\cos(a\alpha)-\cos\alpha\sin(a\alpha).
+\]
+The undivided equations exclude poles. The even and odd equations
+therefore reduce respectively to
+$a\tan(a\alpha)=\tan\alpha$ and $a\cot(a\alpha)=\cot\alpha$.
+There is no root for $\alpha<a\alpha\le\pi$, by signs and strict
+monotonicity of $x\tan x$ and $x\cot x$ on $(0,\pi/2)$.
+On $(\pi,3\pi/2)$ the first function increases from zero and
+the second decreases to zero. At the even root,
+$a\cot(a\alpha)=a^2/\tan\alpha>\cot\alpha$, so the odd root comes
+later. The first eigenspace is one-dimensional, spanned by $d$ in
+\eqref{eq:profiles}. This proves \eqref{eq:clamped}.
+
+Moreover $d>0$ on $J_0$. For $0<\theta<\alpha$, the numerator of
+the derivative of $\cos(a\theta)/\cos\theta$ vanishes at $0$ and
+$\alpha$. Its derivative is $(1-a^2)\cos(a\theta)\cos\theta$,
+first negative and then positive with just one change of sign.
+The ratio is strictly decreasing. Subtracting its endpoint value
+and multiplying by $\cos\theta$ gives the claim.
+
+Sum \eqref{eq:clamped} over the gaps, using \eqref{eq:split}.
+The contribution is at least $(a^2-1)Z_f$. Together with the contact
+bound this yields
+\[
+ K(f)\ge\big((1+k^2)+(a^2-1)\big)Z_f
+       =(k^2+a^2)\|D_f\|_1 .
+\]
+This proves \eqref{eq:angular} with the infimum in
+\eqref{eq:price}. We next show that it is a minimum and is attained
+by a neutral profile.
+
+\subsection{A single gap realizes both bounds}
+For any $0<\alpha<\pi/2$, $\psi$ is a support function. Indeed
+$\kappa_\psi\ge0$ and the derivative of
+$p_\psi(\theta)\cdot n(\theta_0)$ is
+$\kappa_\psi(\theta)\sin(\theta_0-\theta)$, so the maximum occurs
+at $\theta_0$. The supporting point throughout the gap is $(1,0)$.
+The two endpoint normals positively span every intermediate normal,
+since $2\alpha<\pi$. Thus the two endpoint inequalities already imply
+all the intervening support inequalities for this vertex. It follows
+that $C_{\psi+qd}=C_\psi$ for any $q>0$.
+As $B(\psi,d)=0$, the unique positive choice with
+$q^2[-B(d,d)]=B(\psi,\psi)$ is neutral and gives equality in both
+estimates at this angle.
+
+Write $t=\tan\alpha$ and set
+\[
+ X=L(1-t^2/k^2)+t/k^2,\qquad
+ Y=\alpha(1+t^2/a^2)+t/a^2 .
+\]
+Then
+\begin{equation}\label{eq:integrals}
+ \begin{aligned}
+ B(\psi,\psi)&=(1+k^2)\cos^2\alpha\,X,\\
+ -B(d,d)&=(a^2-1)\cos^2(a\alpha)\,Y.
+ \end{aligned}
+\end{equation}
+To check the first identity integrate the square of the hyperbolic
+piece. For the second, the cross integral of $\cos\theta$ and
+$\cos(a\theta)$ over $J_0$ vanishes since their Wronskian vanishes
+at both endpoints and their frequencies differ. The remaining
+integrals are
+\[
+ \begin{aligned}
+ V&=\int_{\T\setminus J_0}\psi^2
+  =\frac{\cos^2\alpha}{\cosh^2(kL)}
+       \left(L+\frac{\sinh(2kL)}{2k}\right)=\cos^2\alpha\,X,\\
+ W&=\int_{J_0}\cos^2(a\theta)
+  =\alpha+\frac{\sin(2a\alpha)}{2a}=\cos^2(a\alpha)\,Y .
+ \end{aligned}
+\]
+The last equalities use the two root equations.
+
+\subsection{Minimization and rigidity of equality}
+The function $k\mapsto k\tanh(kL)$ increases from zero to infinity.
+The even branch for $a$ was identified above. Differentiating the
+two root equations with respect to $\alpha$ gives
+\[
+ kk'X=1+k^2,\qquad aa'Y=1-a^2,\qquad
+ \tfrac12(k^2+a^2)'=\frac{1+k^2}{X}-\frac{a^2-1}{Y}.
+\]
+In particular $k$ increases and $a$ decreases. Since $a>\pi/\alpha$
+and $k>\tan\alpha$, the sum diverges at both ends. Its critical
+equation is
+\begin{equation}\label{eq:critical}
+                  \frac{X}{1+k^2}=\frac{Y}{a^2-1}.
+\end{equation}
+The right-hand side increases strictly by the formula for $Y$.
+For the left-hand side set $z=kL$. Then $z\tanh z=L\tan\alpha$
+increases strictly because
+$(L\tan\alpha)'=\sec^2\alpha\,(L-\sin\alpha\cos\alpha)>0$.
+Thus $z$ increases and
+\[
+ X=L\left(\sech^2 z+\frac{\tanh z}{z}\right)
+\]
+decreases strictly, using $\sinh z\cosh z>z$. This proves uniqueness
+of the minimizing angle $\alpha_*$.
+
+At that angle \eqref{eq:integrals} and \eqref{eq:critical} give the
+positive $q$ stated after \eqref{eq:profiles}, since
+$\cos(a\alpha)<0$. The two pieces of $\kappa_{f_*}$ are
+$(1-a^2)q\cos(a\theta)$ inside $J_0$ and $(1+k^2)\psi$ outside.
+At $\theta=\alpha$ both have value $M=(1+k^2)\cos\alpha$ and
+derivative $-M\tan\alpha$. Since $f_*,f_*'$ already agree,
+$f_*''=\kappa_{f_*}-f_*$ and its derivative also agree.
+Evenness gives the other join, and the periodic seam is smooth.
+In fact $f_*\in C^3\setminus C^4$ since the exterior fourth
+derivative minus the interior one at $\alpha$ is $(k^2+a^2)M>0$.
+Positivity follows from $\psi>0$ and $d\ge0$.
+
+Conversely, equality in \eqref{eq:angular} with $K(f)>0$ requires
+$\alpha=\alpha_*$. Equality in ordinary Cauchy--Schwarz on
+$\T\setminus J_0$ forces $\kappa_{s_0}=c\psi$ there for a positive
+$c$, by convexity and positive area. This excludes every additional
+gap. On $J_0$ both $\kappa_{s_0}$ and $\kappa_\psi$ vanish, so
+$s_0$ is a positive multiple of $\psi$ up to a first harmonic.
+Simplicity in \eqref{eq:clamped} and positivity of the excess give
+a positive multiple of $d$, with relative coefficient fixed by
+neutrality. Undoing the rotation and sign choice yields exactly the
+family in \eqref{eq:attain}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+For every smooth compactly supported $\zeta$ with $|\zeta|\le c_*$,
+\eqref{eq:angular} implies $I_\zeta(g)\le K(g)$ for every neutral $g$.
+Proposition~\ref{prop:transfer} and the dual characterization of total
+variation give the lower bound $c_*\|D_f\|_1$ for every normalized
+sequential lower limit. Apply this to pairs within
+$o(h^2\log(1/h))$ of the infimum along a sequence realizing its lower
+limit. Recovery in Section~\ref{sec:transfer} proves \eqref{eq:sandwich}.
+
+For $f_*$ the two outer terms equal $c_*Z$. A first harmonic
+translates the slope loop, an angular shift rotates it, and
+multiplication by $b\ne0$ scales both $K$ and absolute area by
+$b^2$. This proves \eqref{eq:attain} on the original domain, with
+no symmetry assumption. Since $Z>0$, no larger coefficient works,
+even with $\Omega$ and $A$ fixed. The numerical enclosures are
+justified in Section~\ref{sec:numbers}.
+\end{proof}
+
+
+\section{Weighted equality cases and winding decompositions}
+\label{sec:additional}
+
+\subsection{Smooth profiles selected by a weight}
+The test in Proposition~\ref{prop:transfer} need not be pointwise
+bounded by $c_*$. Optimizing a given test over the neutral profiles
+gives a different way to attain the conical energy.
+
+\begin{corollary}\label{cor:weights}
+Fix $\zeta\in C^\infty_c(\R^2;\R)$ with $I_\zeta(g)>0$ for at
+least one neutral $g\in H^2(\T)$. Then
+\[
+ S_\zeta=\sup_{\substack{g\in H^2(\T),\ B(g,g)=0\\ K(g)>0}}
+                        \frac{I_\zeta(g)}{K(g)}
+\]
+is finite and attained. Every maximizer $f$ is smooth and, on every
+domain in Theorem~\ref{thm:main},
+$\lim_{h\downarrow0}m_h(f)/(h^2\log(1/h))=K(f)$.
+\end{corollary}
+
+For example, any nonzero nonnegative smooth test supported in the
+interior of $C_{f_*}$ satisfies the hypothesis by the index formula.
+The smooth maximizers cannot belong to \eqref{eq:attain}, since
+$f_*\notin C^4$.
+
+\begin{proof}
+Finiteness follows from \eqref{eq:angular}. The convex hull of
+$p_g(\T)$ contains the support of the winding and has diameter at
+most $\int_\T|\kappa_g|\le\sqrt{2\pi K(g)}$.
+Subtracting the value of $\zeta$ at any point of the loop costs
+nothing by neutrality. Hence
+\begin{equation*}
+ |I_\zeta(g)|\le
+ \frac{\sqrt{2\pi}}{c_*}\|D\zeta\|_\infty K(g)^{3/2}.
+ \tag{$\star$}\label{eq:tail}
+\end{equation*}
+On the other hand the line integral is bounded in absolute value by
+$\|b_\zeta\|_\infty\sqrt{2\pi K(g)}$. In a maximizing sequence the
+bending is therefore bounded above and away from zero.
+
+The numerator is eventually bounded below by a positive constant,
+so the hull must meet $\supp\zeta$. The diameter bound now controls
+translations. The loops are bounded in $H^1$ and the profiles in
+$H^2$ by $g=p_g\cdot n$ and $g'=p_g\cdot\tau$.
+Along a subsequence the profiles converge weakly in $H^2$ and
+strongly in $C^1$. Neutrality passes to the limit, as does the
+numerator by uniform convergence of the loops and weak $L^2$
+convergence of their derivatives. The limiting positive numerator
+excludes $K=0$. Lower semicontinuity gives attainment.
+
+For a variation $\xi$, differentiating the line integral and
+integrating the derivative of $p_\xi$ by parts gives
+\[
+ I_\zeta'(f)[\xi]
+  =\int_\T\zeta(p_f)\det(p_\xi,p_f')
+  =\int_\T\zeta(p_f)\kappa_f\xi .
+\]
+The constraint derivative $\xi\mapsto 2\int_\T\kappa_f\xi$ is
+nonzero. The multiplier equation for $I_\zeta-S_\zeta K$ at a
+maximizer is therefore
+\[
+ 2S_\zeta(\kappa_f''+\kappa_f)
+              =\big(\zeta(p_f)-2\lambda\big)\kappa_f
+ \qquad\text{for some }\lambda\in\R .
+\]
+The right-hand side lies in $L^2$, so $\kappa_f\in H^2$ and
+$f\in H^4$. Iteration gives smoothness. Finally $\zeta/S_\zeta$
+satisfies the hypothesis of Proposition~\ref{prop:transfer}, also
+on first harmonics, and $I_{\zeta/S_\zeta}(f)=K(f)$. Recovery gives
+the claimed limit.
+\end{proof}
+
+\subsection{Decomposition of the boundary winding}
+The finite lists in Section~\ref{sec:annuli} were obtained before
+any test was optimized. Retaining the whole family of tests gives
+a constraint on any possible reduction of the leading energy.
+Write $P(g)=\int_\T |p_g'|$.
+
+\begin{proposition}\label{prop:decomp}
+Fix a bounded Lipschitz domain $\Omega\subset\R^2$ containing $0$,
+a constant symmetric $A$, a neutral $f\in H^2(\T)$ and one periodic
+primitive $\beta$ in \eqref{eq:clamp}. For every sequence
+$h_n\downarrow0$ and every sequence $(U_n,w_n)\in\A_f$ with this
+same full trace triple for all $n$, suppose
+\[
+ B_*=\liminf_{n\to\infty}
+       \frac{E_{h_n}(U_n,w_n)}{h_n^2\log(1/h_n)}<\infty .
+\]
+Then there exists a finite or countable family of neutral
+$g_j\in H^2(\T)$, possibly empty, such that
+\begin{equation}\label{eq:list}
+ D_f=\sum_j D_{g_j}\quad\text{in }L^1(\R^2),\qquad
+                 \sum_j K(g_j)\le B_* .
+\end{equation}
+The series converges absolutely in $L^1$. For every family satisfying
+\eqref{eq:list} with $\sum_j P(g_j)<\infty$, one has
+$K(f)=\sum_j K(g_j)$. In particular, if $B_*<K(f)$, every such
+decomposition with the stated energy bound has infinite total length.
+\end{proposition}
+
+\begin{proof}
+Work along a subsequence realizing $B_*$. At fixed parameters the
+last two estimates of Section~\ref{sec:annuli} apply to the same
+finite list for every $\zeta\in C^\infty_c(\R^2)$. For a sequence
+of intervals with $u-\ell\to1$, first fix the finer exponents for
+each interval. Next take $\delta$ so that $C_0\delta\to0$ and,
+after bounding the number of marks, take $\varepsilon$ so that
+$N\varepsilon\to0$. We obtain finite lists of total bending at most
+$B_*+o(1)$ whose sums of windings converge to $D_f$ in distributions.
+This step uses no inequality on the individual $I_\zeta(g_j)$.
+
+Sort each list by decreasing bending and pad by zeros. Write $g_{i,j}$
+for its element of rank $j$ in list $i$, and $M$ for a common
+upper bound on total bending. Then $K(g_{i,j})\le M/j$.
+At each fixed rank the hulls have bounded diameter. Pass diagonally
+to a subsequence on which either the loops remain bounded, giving
+a weak $H^2$ and strong $C^1$ profile limit as in
+Corollary~\ref{cor:weights}, or the hulls escape to infinity. In
+the latter case assign the zero profile. In both cases the weighted
+integrals converge at that rank for every fixed test.
+By \eqref{eq:tail}, uniformly in $i$,
+\[
+ \sum_{j>J}|I_\zeta(g_{i,j})|
+ \le \frac{\sqrt{2\pi}}{c_*}\|D\zeta\|_\infty
+          \sqrt{\frac{M}{J+1}}\sum_{j>J}K(g_{i,j})
+ \le \frac{\sqrt{2\pi}}{c_*}\|D\zeta\|_\infty
+          \frac{M^{3/2}}{\sqrt{J+1}} .
+\]
+Thus the distributional identity passes to the limiting profiles.
+Lower semicontinuity on each finite partial sum gives
+$\sum_jK(g_j)\le B_*$. Now \eqref{eq:angular} gives
+$\sum_j\|D_{g_j}\|_1\le B_*/c_*$. Absolute convergence upgrades the
+distributional identity to \eqref{eq:list}.
+
+For the last assertion assume $\sum_jP(g_j)<\infty$. Define a finite
+vector measure by
+\[
+ \int b\cdot\dd\mu_g=\int_\T b(p_g)\cdot p_g'
+                    =\int_{\R^2}(\curl b)D_g ,
+ \qquad b\in C^\infty_c(\R^2;\R^2).
+\]
+Since $\|\mu_g\|\le P(g)$, Green's formula and \eqref{eq:list}
+give $\mu_f=\sum_j\mu_{g_j}$ as finite measures. On the countable
+union of all the images the equal-velocity argument in
+Section~\ref{sec:angular} gives a common unit direction $\nu(y)$
+and speed $v(y)>0$ at almost every point with a nonzero-speed
+passage. These can be read on countably many injective pieces of
+the parametrizations and are measurable. Indeed, one can partition
+the nonzero-speed differentiability set into countably many pieces
+where the local lower and upper difference quotient bounds are
+uniform on a fixed radius, then subdivide into shorter intervals.
+On each resulting piece the map is bi-Lipschitz.
+
+Let $N_g(y)$ count the nonzero-speed passages through $y$.
+The area formula gives the density $N_g\nu$ of $\mu_g$ with
+respect to $\HH^1$ on the union and also
+\[
+ K(g)=\int_\T|p_g'|^2=\int v(y)N_g(y)\dd\HH^1(y).
+\]
+Equality of the vector measures implies $N_f=\sum_j N_{g_j}$ almost
+everywhere. Integrating with the common speed proves the claim.
+\end{proof}
+
+Finite total bending by itself gives no length bound. For instance
+$g_j=f_*/j$ have summable bending and divergent total length.
+This observation concerns summability only. Whether a decomposition
+of infinite total length can lower the energy of any fixed clamp,
+and which decompositions are realizable by sheets, remain open here.
+
+
+\section{Stability and equality for the sheet}\label{sec:stability}
+
+Write $W(f)=\|D_f\|_1$ and
+\[
+ \mathcal L(f)=\liminf_{h\downarrow0}\frac{m_h(f)}{h^2\log(1/h)} .
+\]
+For $w>0$ let $\mathcal M_w$ consist of the profiles in
+\eqref{eq:attain} with $b^2Z=w$. Their windings are translations and
+rotations of a single winding. Put
+\[
+ d(f)=\inf_{e\in\mathcal M_{W(f)}}\|D_f-D_e\|_1
+ \qquad (W(f)>0).
+\]
+
+\begin{theorem}[Quadratic stability]\label{thm:stability}
+There is an absolute constant $c>0$ such that every nonplanar neutral
+$f\in H^2(\T)$ satisfies
+\begin{equation}\label{eq:stable}
+ \mathcal L(f)\ge c_* W(f)+c\,\frac{d(f)^2}{W(f)} .
+\end{equation}
+Equality $\mathcal L(f)=c_* W(f)$ holds precisely for
+$f\in\mathcal M_{W(f)}$. On $W(f)=1$ the exponent two in the
+remainder cannot be replaced by any smaller positive exponent.
+\end{theorem}
+
+There are two sources of excess. Each cone in
+\eqref{eq:list} may fail to minimize the angular quotient, and
+oppositely signed windings may cancel. The key point is that a
+decomposition into many efficient cones must lose area to cancellation
+unless one cone carries almost all the area. We prove this without
+a bound on the sum of the lengths.
+
+\subsection{Stability of a single cone}\label{sec:one}
+For a neutral $g$ with $W(g)=1$ put $\Delta=K(g)-c_*$. We claim
+that for some $e\in\mathcal M_1$,
+\begin{equation}\label{eq:one}
+ K(g-e)\le C\Delta,\qquad \|D_g-D_e\|_1\le C\sqrt\Delta .
+\end{equation}
+We need only consider small $\Delta$. Otherwise the bounds follow
+from $K(g-e)\le 2K(g)+2c_*$ and the triangle inequality.
+
+Use the positive mean convention and centre a longest gap as in
+Section~\ref{sec:angular}. These operations preserve the estimates
+after undoing them. Put $F(\alpha)=k^2+a^2$. The proof
+of \eqref{eq:angular} splits $\Delta$ into three nonnegative terms
+\[
+ F(\alpha)-c_*,\qquad K(s_0)-(1+k^2),\qquad K(d_0)-(a^2-1).
+\]
+The minimum of $F$ is nondegenerate. Indeed $F'/2$ is the difference
+of the reciprocals of the two sides of \eqref{eq:critical}, whose
+derivatives are strictly negative and strictly positive respectively
+by the formulas there. Thus $|\alpha-\alpha_*|\le C\sqrt\Delta$,
+using also uniqueness and divergence at the endpoints. In what follows
+$\alpha$ stays in a compact neighbourhood of $\alpha_*$.
+
+Set
+\[
+ S=S_\alpha=\frac{\psi_\alpha}{\sqrt{B(\psi_\alpha,\psi_\alpha)}},
+ \qquad
+ U=U_\alpha=\frac{d_\alpha}{\sqrt{-B(d_\alpha,d_\alpha)}} .
+\]
+The mixed-area inequality
+gives $B(s_0,S)\ge1$, with positive sign since
+$\kappa_{s_0}\ge0$ and $S>0$. As $\kappa_S=(1+k^2)S$ off $J_0$,
+\[
+ K(s_0-S)=K(s_0)+(1+k^2)-2(1+k^2)B(s_0,S)\le\Delta .
+\]
+In particular all other gaps have total length at most $C\Delta$,
+since $\kappa_S$ is bounded below there and $\kappa_{s_0}=0$.
+
+Write $Q(u)=-B(u,u)$ on clamped functions extended by zero. For a
+gap of length $l$, the sine expansion gives
+$K(u)\ge((\pi/l)^2-1)Q(u)$. Hence on all other gaps together,
+$K$ of the excess is at most $2\Delta$ for small $\Delta$.
+Indeed on each such gap $K(u)-(a^2-1)Q(u)\ge K(u)/2$.
+On the main gap write $d_0|_{J_0}=tU+v$ with $B(v,U)=0$.
+The eigenvalue equation makes this splitting orthogonal for $K$
+as well. There is a uniform $c_0>0$ such that
+\[
+ K(v)-(a^2-1)Q(v)\ge c_0 K(v).
+\]
+Otherwise normalize $K(v)=1$, rescale the intervals to $(-1,1)$
+and pass to a converging sequence of angles. The sine estimate gives
+a uniform $H^2$ bound there. Weak $H^2$ and strong $H^1$ convergence
+give a limit with $Q=1/(a^2-1)$ and $K\le1$ on the limiting interval.
+It would be a first eigenfunction orthogonal to the first eigenfunction,
+since the normalized $U$ depends continuously on the angle after
+rescaling. This contradicts simplicity.
+
+Thus $K(v)\le C\Delta$ and $t^2=1+O(\Delta)$ by $Q(d_0)=1$.
+Positivity of $d_0$ on $J_0$ forces $t>0$, since $U(0)$ is bounded
+below and $\|v\|_\infty\le C\sqrt\Delta$. We obtain
+$K(g-S-U)\le C\Delta$. At $\alpha_*$ the function $S+U$ equals
+$f_*/\sqrt Z$. Moreover
+$\|\kappa_{S+U}-\kappa_{f_*}/\sqrt Z\|_\infty\le C|\alpha-\alpha_*|$.
+Indeed each piece has bounded parameter and angular derivatives
+when continued slightly past the join. On the interval swept by the
+join use that the two curvatures agree at the limiting join.
+This proves the first estimate in \eqref{eq:one}. Choose the first
+harmonic of $e$ to remove the first harmonics of $g-e$. Fourier
+expansion then bounds $\|g-e\|_{H^2}$ by $C\sqrt\Delta$.
+The strip estimate of Section~\ref{sec:transfer} gives the second
+bound, since the lengths are bounded.
+
+\subsection{The cost of splitting}\label{sec:splitcost}
+Consider any decomposition $D_f=\sum_j D_{g_j}$ into neutral profiles
+of finite total bending, dropping planar terms. With the mean convention
+of Section~\ref{sec:angular} set
+\[
+ C=C_f,\quad C_j=C_{g_j},\quad m=|C|,\quad m_j=|C_j|=r_j^2 .
+\]
+Order the indices by nonincreasing area, possible by summability.
+For a single term the next lemma is immediate.
+The positive parts of the windings are the indicators of these
+bodies almost everywhere. Consequently
+\begin{equation}\label{eq:loss}
+ E=\sum_j\mathbf1_{C_j}-\mathbf1_C\ge0,\qquad
+ \int E=\sum_jm_j-m,\qquad E=\sum_j (D_{g_j})^-\quad\text{on } C
+\end{equation}
+almost everywhere, where $a^-=\max\{-a,0\}$.
+The following estimate controls even decompositions of infinite length.
+
+\begin{lemma}\label{lem:split}
+With the preceding notation,
+\[
+ \sum_{j\ne1} K(g_j)\le C_0\Big(\sum_j K(g_j)-2c_*m\Big)
+\]
+for an absolute constant $C_0$.
+\end{lemma}
+
+\begin{proof}
+Fix $M=4c_*$ and call an index efficient if $K(g_j)\le M m_j$.
+For such an index the convex hull of the loop contains $C_j$ and
+the support of its negative winding, and has diameter at most
+$H r_j$, with $H=\sqrt{2\pi M}$. Define the positive measure
+\[
+ \dd\mu=\Big(E+\sum_{j\ \mathrm{inefficient}}\mathbf1_{C_j}\Big)\dd y .
+\]
+Its mass is bounded by a constant times the deficit in the lemma,
+since the latter equals
+\begin{equation}\label{eq:twoerrors}
+ \sum_j\big(K(g_j)-2c_*m_j\big)+2c_*\int E .
+\end{equation}
+We show that every efficient $j$ with $m_j\le 3m/4$ and $x\in C_j$
+satisfies
+\begin{equation}\label{eq:localcost}
+ \mu(B_{Rr_j}(x))\ge \eta m_j
+\end{equation}
+for $R=4H+4$ and an absolute $\eta>0$. Otherwise, near a boundary
+arc of the chosen body inside the target, the other bodies would
+have to fill the exterior side without overlap. Small bodies cannot
+do this, because they would place their negative winding inside the
+target as well. Only finitely many larger neighbours can meet the
+arc, and a strictly convex arc cannot be shared with any of them.
+
+To make this precise, suppose \eqref{eq:localcost} fails. Translate by $-x$ and divide lengths by $r_j$
+along a contradicting sequence, rescaling areas and $\mu$ accordingly.
+The distinguished body $F_n$ now contains $0$, has area one and
+diameter at most $H$, while the rescaled measure of $B_R$ tends to
+zero. Write $C^{(n)}$ for the rescaled target body. Its area is at
+least $4/3$. Translations and dilations of loops correspond to adding
+first harmonics and scaling the profiles, so the distinguished
+profiles have bending at most $M$. Their slopes are bounded because
+the hull contains $0$ and has diameter at most $H$.
+As in Corollary~\ref{cor:weights}, take a weak $H^2$ and strong $C^1$
+limit. The strip estimate gives $L^1$ convergence of windings and
+hence of their positive parts. Thus $F_n$ converges to a strictly
+convex body $F$ of area one by Section~\ref{sec:angular}.
+
+Here and below we take Hausdorff subsequences of compact convex sets
+in a fixed ball, using uniform boundedness and equicontinuity of
+their support functions. For a limit with interior, the indicators
+converge off the boundary and compact subsets of the interior
+eventually lie inside, by the support inequalities. A lower-dimensional
+limit would force the areas to tend to zero. These facts also
+identify the preceding limit of $F_n$.
+
+Take the limit $G$ of $C^{(n)}\cap\overline B_{2H+2}$. It contains
+$F$ since $|F_n\setminus C^{(n)}|\le\mu(B_R)\to0$ in rescaled
+coordinates. The containment is proper. If the targets lie in the
+truncating ball along a subsequence, use the area bound $4/3$.
+Otherwise they meet $F_n$ and reach the truncating sphere, so $G$
+reaches it too. Hence some $z\in\partial F$ lies in $\operatorname{int}G$,
+by joining interior points of $F$ and of $G\setminus F$.
+Choose $\rho>0$ with $\overline B_{2\rho}(z)\subset\operatorname{int}G$.
+This ball lies in $C^{(n)}$ for large $n$.
+
+Consider the other efficient bodies meeting $B_\rho(z)$, using
+rescaled radii $r_i$.
+If $H r_i<\rho$, the entire negative winding of that loop is in
+$B_{2\rho}(z)$. Its integral in absolute value is $m_i$ by neutrality.
+By \eqref{eq:loss} the sum of these areas tends to zero. The
+inefficient bodies likewise cover vanishing area there by definition
+of $\mu$. Each remaining body occupies at least $(\rho/H)^2$ area
+in $B_{2\rho}(z)$, by contracting it about a point of intersection
+with $B_\rho(z)$ by the factor $\rho/(H r_i)$. Their number is bounded
+since the integral of the sum of all indicators on $B_{2\rho}(z)$
+is at most $|B_{2\rho}|+\mu(B_R)$.
+
+After clipping these remaining bodies to $\overline B_{2\rho}(z)$,
+pass to a subsequence with fixed count and convex limits.
+Together with $F$ they cover $B_\rho(z)$ with disjoint interiors
+there, by \eqref{eq:loss} and convergence of indicators. The cover
+holds everywhere because the union is finite and closed. Each other
+limit meets $\partial F$ in this ball in at most one point. Indeed
+a chord between two such points would enter $\operatorname{int} F$
+by strict convexity, forcing overlapping interiors since the other
+limit has positive area. Yet every point of $\partial F$ in the ball
+must belong to another limit, by approaching from outside $F$.
+This contradiction proves \eqref{eq:localcost}.
+
+Select disjoint balls from \eqref{eq:localcost}, one candidate per
+eligible index, greedily in order of decreasing radii. The triples
+of the selected balls cover all the eligible bodies, since each
+omitted ball meets a selected one of at least its radius. Integrating
+$\mathbf1_C+E$ over this cover bounds the sum of the eligible areas
+by the area of the cover
+plus $\int E$, hence at most $(9\pi R^2/\eta)\mu(\R^2)+\int E$.
+If $m_2>3m/4$, then $\int E>m/2$ and the sum of all areas is already
+at most $3\int E$. Otherwise every efficient index except possibly
+the first is eligible. In either case $\sum_{j\ne1}m_j$ is controlled
+by \eqref{eq:twoerrors}, which also bounds the sum of the angular
+deficits. This proves the lemma.
+\end{proof}
+
+\subsection{Proof of the stability estimate}
+Apply Proposition~\ref{prop:decomp} to a sequence approaching
+$\mathcal L(f)$. Set $W=W(f)$ and $\delta=\mathcal L(f)-c_*W$.
+By Lemma~\ref{lem:split} and \eqref{eq:angular},
+\[
+ |W-W(g_1)|\le\|D_f-D_{g_1}\|_1\le C\delta,\qquad
+ K(g_1)-c_*W(g_1)\le\delta .
+\]
+When $\delta=0$ only one nonplanar loop remains. Proposition~\ref{prop:decomp}
+then gives $K(f)=K(g_1)=c_*W$, so the equality classification of
+Section~\ref{sec:angular} applies. The converse follows from \eqref{eq:attain}.
+
+For \eqref{eq:stable} we may assume $\delta/W$ small since $d(f)\le2W$.
+Scaling \eqref{eq:one} gives an extremizer of area $W(g_1)$ within
+$C\sqrt{W(g_1)\delta}$ in winding distance of $g_1$.
+Dilate its loop about the translation vector in \eqref{eq:attain}
+to change the area to $W$. The strip estimate bounds the resulting
+change of winding in $L^1$ by
+$C|\sqrt W-\sqrt{W(g_1)}|(\sqrt W+\sqrt{W(g_1)})$.
+Consequently $d(f)\le C\sqrt{W\delta}$, as claimed.
+
+\subsection{Optimality of the exponent}\label{sec:optimal}
+Take $g_\alpha=S_\alpha+U_\alpha$ from Section~\ref{sec:one}, so $W(g_\alpha)=1$.
+Recovery gives
+\[
+ 0\le\mathcal L(g_\alpha)-c_*\le k^2+a^2-c_*
+       =O((\alpha-\alpha_*)^2).
+\]
+We prove $d(g_\alpha)\ge c|\alpha-\alpha_*|$ near $\alpha_*$.
+In fact, for the bodies with support functions $S_\alpha$ and
+$S_{\alpha_*}(\theta-\phi)+v\cdot n$, the area of the symmetric
+difference bounds $c\min\{1,|\alpha-\alpha_*|+|\phi|+|v|\}$ from
+below, with $|\phi|\le\pi$. This suffices by taking positive parts.
+Suppose this bound fails along a sequence $\alpha\to\alpha_*$.
+The translations are bounded by intersection. After a subsequence
+the limiting motion preserves the limiting body. Its unique corner
+has a normal interval with a unique midpoint, so this rotation is the
+identity and the translation vanishes. Choose $\phi\to0$.
+
+Divide $\alpha-\alpha_*,\phi,v$ by
+$\lambda=|\alpha-\alpha_*|+|\phi|+|v|$ and take limits $u,b,V$.
+On every open subarc of $\alpha_*<\theta<\pi$ the normal variations
+must agree, giving
+\[
+ u\,\left.\partial_\alpha S_\alpha\right|_{\alpha=\alpha_*}
+       +b S_{\alpha_*}'-V\cdot n=0 .
+\]
+Indeed test the difference of the indicators against a smooth
+function supported near a compact part of the corresponding curved
+arc and divide by $\lambda$. Locally the arcs are smooth graphs
+depending smoothly on the parameters, since $\kappa_S>0$ there.
+Integrating first across the graph gives the first variation as
+the integral of the test times the normal velocity against arc length.
+For a support variation $\dot S$, this velocity is
+$(\dot S n+\dot S'\tau)\cdot n=\dot S$. The assumed area bound
+makes the difference of the variations zero for every such test.
+
+Applying $1+\partial_\theta^2$ eliminates the translation.
+Here $\kappa_{S_\alpha}=A(\alpha)\cosh(k(\pi-\theta))$ with
+$A(\alpha)>0$. With $x=\pi-\theta$, the independent functions
+$\cosh(kx),\sinh(kx),x\sinh(kx)$ occur with coefficients
+$uA',-bAk,uAk'$ at $\alpha_*$. Independence follows by analytic continuation, parity and
+evaluation at zero. Since $k'>0$, we get $u=b=0$ and then $V=0$,
+contrary to normalization. This proves optimality and completes
+the proof of Theorem~\ref{thm:stability}.\hfill$\square$
+
+
+\subsection{The leading energy to second order}\label{sec:variation}
+The winding estimate also determines the second-order behaviour
+of the leading energy along paths through an extremizer. The small
+loops in a decomposition have an extra cancellation against smooth
+tests, by \eqref{eq:tail}. We use that cancellation at the crossing
+of the two lobes in Figure~\ref{fig:slopes}.
+
+\begin{corollary}\label{cor:variation}
+Suppose $f_t$ is neutral and $f_t=f_*+t\xi+o(|t|)$ in $H^2(\T)$ as
+$t\to0$. Then
+\begin{equation}\label{eq:second}
+ 0\le K(f_t)-\mathcal L(f_t)=o(t^2).
+\end{equation}
+In particular for $g_\alpha$ in Section~\ref{sec:optimal} and
+$F(\alpha)=k(\alpha)^2+a(\alpha)^2$,
+\[
+ \mathcal L(g_\alpha)=c_*+\tfrac12 F''(\alpha_*)(\alpha-\alpha_*)^2
+                      +o((\alpha-\alpha_*)^2).
+\]
+The thickness limit inferior is taken at fixed boundary data.
+\end{corollary}
+
+\begin{proof}
+Write $p_*=p_{f_*}$, $\kappa_*=\kappa_{f_*}$ and use the roots at
+$\alpha_*$. The line $y_1=1$ separates the two lobes. Indeed
+$p_*' =\kappa_*\tau$ and $\kappa_*>0$ on the open contact arc,
+so $(p_*)_1<1$ there. On $0<\theta<\alpha_*$ the curvature changes
+sign once, from negative to positive. The first coordinate starts
+above one, increases and then decreases to one. The second decreases
+from zero and then increases to zero. This arc is simple, since
+at each intermediate height the two branches have slopes
+$\dd y_1/\dd y_2=-\tan\theta$ in strict order and meet at the
+minimum height. Reflection gives the other half. The contact arc
+traces the convex boundary once, since the supporting point varies
+strictly there. Thus $p_*$ has a unique preimage along each open
+regular arc away from the crossing. The first coordinate crosses one
+transversely at both joins.
+
+Put $s(y)=\operatorname{sign}(1-y_1)$ and $a_0=2+k^2-a^2$.
+The contact loop has winding one in the convex interior and the gap
+loop lies to the right of the separating line, where the index is
+nonpositive. Hence $\int s D_{f_*}=W(f_*)$. The matching of
+$\kappa_*,\kappa_*'$ gives, distributionally,
+\begin{equation}\label{eq:step}
+ 2(\kappa_*''+\kappa_*)=(a_0+c_*s(p_*))\kappa_* .
+\end{equation}
+For profiles $u,v$ within $O(|t|)$ of $f_*$ in $H^2$, set
+$u_\lambda=v+\lambda(u-v)$. The variation formula in
+Corollary~\ref{cor:weights} gives for any smooth compact test
+\begin{equation}\label{eq:segment}
+ I_\zeta(u)-I_\zeta(v)=
+ \int_0^1\!\int_\T \zeta(p_{u_\lambda})\kappa_{u_\lambda}
+                        (u-v)\dd\theta\dd\lambda .
+\end{equation}
+The segment need not be neutral. Use tests $s_\epsilon$ obtained
+by smoothing the sign across $|y_1-1|\le\epsilon$ and cutting off
+outside a fixed ball containing the nearby hulls. Take
+$|s_\epsilon|\le1$ and $\|Ds_\epsilon\|_\infty\le C/\epsilon$
+for $0<\epsilon<1$. By transversality and the uniform slope bound
+$\|p_{u_\lambda}-p_*\|_\infty=O(|t|)$, the test along the segment
+agrees with $s(p_*)$ except on angles of measure $O(|t|+\epsilon)$.
+Replacing $\kappa_{u_\lambda}$ by $\kappa_*$ costs
+$O(|t|\|u-v\|_\infty)$. Thus
+\begin{equation}\label{eq:stepestimate}
+ \left|I_{s_\epsilon}(u)-I_{s_\epsilon}(v)
+   -\int_\T s(p_*)\kappa_*(u-v)\right|
+ \le C(|t|+\epsilon)\|u-v\|_\infty .
+\end{equation}
+
+Apply this with $u=f_t$, $v=f_*$ and let $\epsilon\downarrow0$.
+Since $W(f_t)\ge\int s D_{f_t}$ and
+$2\int\kappa_*(f_t-f_*)=-B(f_t-f_*,f_t-f_*)$ by neutrality,
+expanding $K$ using \eqref{eq:step} gives
+\[
+ 0\le K(f_t)-c_*W(f_t)\le C t^2.
+\]
+Choose a decomposition from Proposition~\ref{prop:decomp} of cost
+at most $\mathcal L(f_t)$ and denote the largest-area term by $u_t$.
+Lemma~\ref{lem:split} gives $O(t^2)$ total bending for the remaining
+terms. Thus $\|D_{u_t}-D_{f_t}\|_1=O(t^2)$ and, by \eqref{eq:tail},
+\begin{equation}\label{eq:smallsplit}
+ |I_\zeta(f_t)-I_\zeta(u_t)|\le C |t|^3\|D\zeta\|_\infty .
+\end{equation}
+
+We claim that, with the positive mean convention,
+$\|u_t-f_*\|_{H^2}=O(|t|)$. Indeed $W(u_t)=Z+O(|t|)$ by the strip
+estimate, and $K(u_t)-c_*W(u_t)=O(t^2)$ by \eqref{eq:twoerrors}.
+By rescaling \eqref{eq:one} and choosing first harmonics as there,
+$u_t$ is within $O(|t|)$ in $H^2$ of an extremizer of area $W(u_t)$.
+Its multiple of $f_*$ is positive by the mean and equals $1+O(|t|)$.
+Its winding is within $O(|t|)$ of $D_{f_*}$ in $L^1$. Replacing
+the multiple by one costs only $O(|t|)$ in this distance.
+The rigid-motion estimate of Section~\ref{sec:optimal}, rescaled
+to area $Z$, now bounds the shift and translation by $O(|t|)$.
+Since $f_*\in H^3$, this proves the claim.
+
+In fact $(f_t-u_t)/t\rightharpoonup0$ in $H^2$ and converges to
+zero in $C^1$. For any subsequential weak limit $v$, divide
+\eqref{eq:segment} by $t$ and use \eqref{eq:smallsplit} with fixed
+tests to obtain $\int_\T\zeta(p_*)\kappa_* v=0$. As each regular
+arc away from the crossing is traversed once, local tests force
+$v=0$ there, hence everywhere by continuity. Compact embedding
+proves the asserted strong convergence.
+
+Finally take $u=f_t$, $v=u_t$ and $\epsilon=L|t|$ in
+\eqref{eq:stepestimate}, with $L>1$ fixed. By \eqref{eq:smallsplit}
+the difference of the two test integrals is $O(t^2/L)$, whereas
+the error is $o(t^2)$ for fixed $L$. Letting $L\to\infty$ after
+$t\to0$ gives $\int s(p_*)\kappa_*(f_t-u_t)=o(t^2)$.
+Subtracting the two neutrality identities also gives
+$\int\kappa_*(f_t-u_t)=o(t^2)$ by the strong $C^1$ convergence
+after division by $t$. Thus \eqref{eq:step} gives
+$\int\kappa_*\kappa_{f_t-u_t}=o(t^2)$. Now
+\[
+ K(f_t)-K(u_t)
+ =2\int_\T\kappa_*\kappa_{f_t-u_t}
+  +2\int_\T\kappa_{f_t-f_*}\kappa_{f_t-u_t}-K(f_t-u_t) .
+\]
+The second term is $o(t^2)$ since $(f_t-f_*)/t\to\xi$ strongly and
+$(f_t-u_t)/t\rightharpoonup0$ weakly in $H^2$. Since
+$K(u_t)\le\mathcal L(f_t)\le K(f_t)$, this proves \eqref{eq:second}.
+
+For the last assertion apply the proof to $\sqrt Z\,g_\alpha$
+with $t=\alpha-\alpha_*$. This path is differentiable in $H^2$ at
+zero. Indeed the pieces and their first two angular derivatives
+match at the limiting joins, so their difference quotients in the
+parameter are uniformly bounded even on the swept intervals and
+converge almost everywhere. To return to $g_\alpha$, a positive
+scaling by $b$ of the profile scales $\mathcal L$ by $b^2$.
+After removing the prestrain, $(U,w)\mapsto(b^2U,bw)$ gives
+$m_h(bf)=b^4m_{h/b}(f)$ for small $h$, proving this scaling.
+Now use $K(g_\alpha)=F(\alpha)$ and Taylor's formula.
+\end{proof}
+
+
+\section{Two examples and numerical enclosures}\label{sec:numbers}
+
+\subsection{Twofold data separate the bounds}\label{sec:twofold}
+Set $f_2(\theta)=1+b\cos(2\theta)$ with $b=\sqrt{2/3}$.
+Direct integration gives $B(f_2,f_2)=\pi(2-3b^2)=0$ and
+$K(f_2)=\pi(2+9b^2)=8\pi$.
+Here the body in \eqref{eq:body} can be found exactly (Figure~\ref{fig:slopes}). Write
+\[
+ u=\cos\theta,\qquad u_0=\sqrt{\frac{1-b}{2b}},\qquad
+ \gamma=\arccos u_0,\qquad m=2\sqrt{2b(1-b)} .
+\]
+Its support function is
+\[
+ s_2(\theta)=
+ \begin{cases}
+  1-b+2bu^2,& |u|\le u_0,\\
+  m|u|,& |u|\ge u_0 .
+ \end{cases}
+\]
+Indeed $f_2-m|u|=2b(|u|-u_0)^2$, so the pieces have matching
+values and derivatives. On the contact arcs
+$\kappa_{s_2}=1-3b\cos(2\theta)>0$ and on the other two intervals
+$\kappa_{s_2}=0$. Thus $s_2$ is a support function below $f_2$.
+The endpoint normals of each replaced interval already impose the
+support inequalities of the vertex $(m,0)$ or $(-m,0)$, as in
+the single-gap construction. Consequently $C_{s_2}=C_{f_2}$.
+By symmetry and $3b^2=2$,
+\[
+ \begin{aligned}
+ \|D_{f_2}\|_1
+ &=4\int_\gamma^{\pi/2}
+          (1+b\cos(2\theta))(1-3b\cos(2\theta))\dd\theta\\
+ &=4b\sin(2\gamma)+\sin(4\gamma).
+ \end{aligned}
+\]
+It follows that
+\[
+ 16.1138343540<c_*\|D_{f_2}\|_1<16.1138343541<8\pi .
+\]
+In fact $c_*\|D_{f_2}\|_1<\mathcal L(f_2)\le 8\pi$.
+The strict inequality follows from Theorem~\ref{thm:stability},
+since $f_2$ is smooth and nonplanar. Whether the upper bound is
+attained for these data remains undecided here.
+
+\subsection{Why the boundary conditions matter}
+For a straight fold the in-plane displacement can cancel the strain
+of a smooth change of slope. On a fixed rectangle with free traces
+take $Dw=(s(x_1),c)$ and
+\[
+ U=Ax+\left(-\tfrac12\int_0^{x_1}s(t)^2\dd t,\,
+              -c\int_0^{x_1}s(t)\dd t-\tfrac12 c^2x_2\right).
+\]
+Then $E=0$ by direct differentiation. Rescaling a fixed smooth switch
+from $-a$ to $a$ to width $\sqrt h$ costs $O(h^{3/2})=o(h)$.
+This explains why a scalar wall cost cannot be applied directly
+to \eqref{eq:energy}. The lower bound uses the entire conical clamp.
+It gives no perimeter law for a flat compressed blister.
+
+\subsection{Certification of the decimal bounds}
+All the displayed enclosures follow from rational interval arithmetic.
+For reproducibility, the companion script \texttt{verify.py} uses
+Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ with
+$36$ terms of each alternating series and the first omitted term.
+Arithmetic is rounded outwards on a grid of step $10^{-32}$.
+For $|x|<6$ the Taylor polynomials of sine and cosine through degree
+$70$ have error at most $6^{71}/71!<10^{-32}$. For $0<x<16$
+the polynomial through degree $39$ for $\exp(x/16)$ has error at
+most $3/40!<10^{-32}$. Five interval squarings enclose $\exp(2x)$,
+and hence $\tanh x$.
+
+At the rational angles $1.05542141638860538$ and
+$1.05542141638860540$, bisection encloses $k$ in the starting
+interval $[0.01,6]$ and $y=a\alpha-\pi$ in $[0.001,1.56]$.
+For the latter the residual is
+$((\pi+y)/\alpha)\sin y-\tan\alpha\cos y$.
+After $74$ bisections per root with certified signs,
+$(1+k^2)/X-(a^2-1)/Y$ is strictly negative at the first angle
+and strictly positive at the second. Uniqueness and the opposite
+monotonicities of $k,a$ give enclosures throughout the bracket.
+Substitution into \eqref{eq:integrals} gives $Z$ and the two
+expressions
+\[
+ K(f_*)=(1+k^2)^2 V+(a^2-1)^2q^2 W=c_*Z
+\]
+give consistent bounds. For the twofold example it suffices to use
+$\sin(2\gamma)=2u_0\sqrt{1-u_0^2}$ and $\cos(2\gamma)=2u_0^2-1$.
+
+The script also checks algebraic identities for the strain,
+the determinant and the angular calculation, and tests the annulus
+selection on one finite configuration. The continuum estimates,
+compactness, developability, transfer, angular minimization, stability
+and second-order comparison are proved analytically.
+
+\section*{Author contributions and use of AI}
+\begingroup\hyphenpenalty=10000
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.\par
+\endgroup
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{.17em}
+
+\bibitem{BP}
+T.~Banchoff and W.~F. Pohl,
+\href{https://doi.org/10.4310/jdg/1214430403}{A generalization of the
+isoperimetric inequality},
+\emph{J. Differential Geom.} \textbf{6} (1971), no.~2, 175--192.
+
+\bibitem{BM}
+P.~Bella and R.~Marziani,
+\href{https://doi.org/10.1007/s00332-024-10114-7}{$\Gamma$-convergence
+for plane to wrinkles transition problem},
+\emph{J. Nonlinear Sci.} \textbf{35} (2025), no.~1, Paper No.~23.
+
+\bibitem{BCDM}
+H.~Ben Belgacem, S.~Conti, A.~DeSimone and S.~Müller,
+\href{https://doi.org/10.1007/s002050200206}{Energy scaling of compressed
+elastic films---three-dimensional elasticity and reduced theories},
+\emph{Arch. Ration. Mech. Anal.} \textbf{164} (2002), no.~1, 1--37.
+
+\bibitem{BKN}
+J.~Brandman, R.~V. Kohn and H.-M.~Nguyen,
+\href{https://doi.org/10.1007/s10659-012-9420-3}{Energy scaling laws for
+conically constrained thin elastic sheets},
+\emph{J. Elasticity} \textbf{113} (2013), no.~2, 251--264.
+
+\bibitem{CD}
+S.~Conti and P.~Dondl,
+A logarithmic lower bound for clamped conical sheets,
+\href{https://arxiv.org/abs/2612.00263v2}{arXiv:2612.00263v2} (2026).
+
+\bibitem{CDconf}
+S.~Conti and P.~Dondl,
+Logarithmic lower bounds for confined thin elastic sheets,
+\href{https://arxiv.org/abs/2612.37296}{arXiv:2612.37296} (2026).
+
+\bibitem{FM}
+A.~Figalli and C.~Mooney,
+\href{https://doi.org/10.1007/s00205-017-1195-z}{An obstacle problem for
+conical deformations of thin elastic sheets},
+\emph{Arch. Ration. Mech. Anal.} \textbf{228} (2018), no.~2, 401--429.
+
+\bibitem{GO}
+P.~Gladbach and H.~Olbermann,
+\href{https://doi.org/10.1016/j.na.2024.113498}{Variational competition
+between the full Hessian and its determinant for convex functions},
+\emph{Nonlinear Anal.} \textbf{242} (2024), 113498.
+
+\bibitem{JP}
+R.~L. Jerrard and M.~R. Pakzad,
+\href{https://doi.org/10.1007/s10231-016-0591-6}{Sobolev spaces of
+isometric immersions of arbitrary dimension and co-dimension},
+\emph{Ann. Mat. Pura Appl.} (4) \textbf{196} (2017), no.~2, 687--716.
+
+\bibitem{KMP}
+R.~Kupferman, C.~Maor and D.~Padilla-Garza,
+Energy scaling laws for thin elastic sheets with topological defects,
+\href{https://arxiv.org/abs/2608.23134}{arXiv:2608.23134} (2026).
+
+\bibitem{MM00}
+Y.~Martinez-Maure,
+\href{https://doi.org/10.5565/publmat_44100_09}{Indice d'un hérisson:
+étude et applications},
+\emph{Publ. Mat.} \textbf{44} (2000), no.~1, 237--255.
+
+\bibitem{MM06}
+Y.~Martinez-Maure,
+\href{https://doi.org/10.4153/CJM-2006-025-x}{Geometric study of
+Minkowski differences of plane convex bodies},
+\emph{Canad. J. Math.} \textbf{58} (2006), no.~3, 600--624.
+
+\bibitem{Mar}
+R.~Marziani,
+Wrinkling in the Lamé problem: a $\Gamma$-convergence approach,
+\href{https://arxiv.org/abs/2605.19598}{arXiv:2605.19598} (2026).
+
+\bibitem{MO}
+S.~Müller and H.~Olbermann,
+\href{https://doi.org/10.1007/s00526-013-0616-6}{Conical singularities in
+thin elastic sheets},
+\emph{Calc. Var. Partial Differential Equations} \textbf{49} (2014),
+nos.~3--4, 1177--1186.
+
+\bibitem{Olb16}
+H.~Olbermann,
+\href{https://doi.org/10.1515/acv-2014-0031}{The one-dimensional model
+for d-cones revisited},
+\emph{Adv. Calc. Var.} \textbf{9} (2016), no.~3, 201--215.
+
+\bibitem{Olb18}
+H.~Olbermann,
+\href{https://doi.org/10.2140/apde.2018.11.1285}{The shape of low
+energy configurations of a thin elastic sheet with a single disclination},
+\emph{Anal. PDE} \textbf{11} (2018), no.~5, 1285--1302.
+
+\bibitem{Olb19}
+H.~Olbermann,
+\href{https://doi.org/10.2140/apde.2019.12.245}{On a boundary value
+problem for conically deformed thin elastic sheets},
+\emph{Anal. PDE} \textbf{12} (2019), no.~1, 245--258.
+
+\end{thebibliography}
+\end{document}
+
