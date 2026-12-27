@@ -212,7 +212,10 @@ clamp. Corollary~\ref{cor:weights} gives smooth profiles for which
 the leading coefficient equals $K(f)$ even though the first inequality
 is strict. Corollary~\ref{cor:variation} shows that along every
 $H^2$-differentiable neutral path through $f_*$ the lower limit agrees
-with $K$ to second order. Whether it always equals $K$ remains open here.
+with $K$ to second order. Whether it always equals $K$ remains open
+here. For the twofold profile in Figure~\ref{fig:slopes}, even the best
+smooth weighted test in Proposition~\ref{prop:transfer} falls short
+of $K$, by Proposition~\ref{prop:dual}.
 
 \subsection{Previous results and the question of the coefficient}
 
@@ -1716,7 +1719,7 @@ $\kappa_*,\kappa_*'$ gives, distributionally,
 \begin{equation}\label{eq:step}
  2(\kappa_*''+\kappa_*)=(a_0+c_*s(p_*))\kappa_* .
 \end{equation}
-For profiles $u,v$ within $O(|t|)$ of $f_*$ in $H^2$, set
+For any $u,v\in H^2(\T)$ set
 $u_\lambda=v+\lambda(u-v)$. The variation formula in
 Corollary~\ref{cor:weights} gives for any smooth compact test
 \begin{equation}\label{eq:segment}
@@ -1724,7 +1727,8 @@ Corollary~\ref{cor:weights} gives for any smooth compact test
  \int_0^1\!\int_\T \zeta(p_{u_\lambda})\kappa_{u_\lambda}
                         (u-v)\dd\theta\dd\lambda .
 \end{equation}
-The segment need not be neutral. Use tests $s_\epsilon$ obtained
+The segment need not be neutral. Now suppose $u,v$ are within
+$O(|t|)$ of $f_*$ in $H^2$. Use tests $s_\epsilon$ obtained
 by smoothing the sign across $|y_1-1|\le\epsilon$ and cutting off
 outside a fixed ball containing the nearby hulls. Take
 $|s_\epsilon|\le1$ and $\|Ds_\epsilon\|_\infty\le C/\epsilon$
@@ -1805,7 +1809,104 @@ Now use $K(g_\alpha)=F(\alpha)$ and Taylor's formula.
 \end{proof}
 
 
-\section{Two examples and numerical enclosures}\label{sec:numbers}
+\section{Limits of weighted tests and examples}\label{sec:numbers}
+
+\subsection{A strict gap for the best weighted bound}
+For a neutral profile set
+\[
+ \mathcal B(f)=\sup\{I_\zeta(f):\zeta\in C_c^\infty(\R^2;\R),\
+ I_\zeta(g)\le K(g)\ \text{for every neutral }g\in H^2(\T)\}.
+\]
+Thus $c_*W(f)\le\mathcal B(f)\le\mathcal L(f)\le K(f)$ by
+\eqref{eq:angular} and Proposition~\ref{prop:transfer}.
+Corollary~\ref{cor:weights} gives smooth examples with
+$\mathcal B(f)=K(f)$. At a zero of $\kappa_f$ the multiplier
+equation in its proof imposes $\kappa_f''=0$ on such a maximizer.
+We show that violation of this condition rules out even an
+approximating sequence of weights.
+
+\begin{proposition}\label{prop:dual}
+Let $f\in C^4(\T)$ be neutral. If $\kappa_f(\theta_0)=0$ and
+$\kappa_f''(\theta_0)\ne0$ at some $\theta_0$, then
+$\mathcal B(f)<K(f)$.
+\end{proposition}
+
+\begin{proof}
+Near $\theta_0$ the slope loop moves slowly, so a local change can
+save more bending than the change of winding suggests. To make
+this comparison uniform we first bound the oscillation of the
+smoothed weights.
+
+Let $\zeta$ be admissible in the supremum and let
+$\zeta_r=\exp(r^2\Delta)\zeta$ denote heat smoothing in the plane.
+Write $D_*=D_{f_*}$. Its first moment $m=\int yD_*(y)\dd y$ is
+nonzero, since $-m_1=\int(1-y_1)D_*(y)\dd y>0$ by neutrality
+and the separation of the lobes in Section~\ref{sec:variation}.
+Translating, rotating and scaling the slope loop of $f_*$ gives
+\[
+ \int D_*(y)\zeta(x+bRy)\dd y\le K(f_*),
+ \qquad x\in\R^2,\quad b>0,\quad R\in SO(2).
+\]
+Indeed both area and bending scale by $b^2$. Averaging in $x$
+against the heat kernel gives the same inequality for $\zeta_r$.
+
+Put $M=\sup_{r>0} r\|D\zeta_r\|_\infty$, finite for each weight
+by the heat kernel gradient bound. Splitting the heat time in half
+and differentiating the Gaussian gives
+$\|D^j\zeta_r\|_\infty\le C_j M r^{-j}$ for $j=2,3$.
+Take $b=tr$ and rotate $m$ into the direction of $D\zeta_r(x)$.
+Taylor expansion, using $\int D_*=0$, gives
+\[
+ tr|m|\,|D\zeta_r(x)|\le K(f_*)+Ct^2 M .
+\]
+Taking the supremum and fixing $t>0$ sufficiently small yields
+$M\le C$ independently of $\zeta$.
+
+Consider two neutral profiles in a bounded subset of $H^2$ and let
+$G$ be the difference of their windings, with $d=\|G\|_1\in(0,1)$.
+Then $\int G=0$, the support lies in a fixed ball and the total
+variation of the distributional gradient of $G$ is bounded by the
+sum of the loop lengths, by Green's formula. Consequently
+\[
+ \left|\frac{\dd}{\dd r}\int G\zeta_r\right|
+ =2r\left|\int G\Delta\zeta_r\right|
+ \le C\min\{1,d/r,d/r^2\}.
+\]
+For the first bound integrate by parts once, for the second use
+the Hessian estimate, and for the third subtract
+$\Delta\zeta_r(0)$ and use the third derivatives.
+Integrating over $(0,d),(d,1),(1,\infty)$ gives
+\begin{equation}\label{eq:modulus}
+ \left|\int G\zeta\right|\le C d(1+|\log d|),
+\end{equation}
+since $\zeta_r\to0$ uniformly as $r\to\infty$. The bound is zero
+when $d=0$.
+
+Now choose a nonzero even nonnegative $\chi\in C_c^\infty(-1,1)$
+and put $v=\lambda\epsilon^4\chi((\theta-\theta_0)/\epsilon)$ in
+a local coordinate. For fixed $\lambda$, evenness gives
+$B(f,v)=\int\kappa_f v=O(\epsilon^7)$, and
+$B(v,v)=O(\epsilon^7)$. Since $\int f\ne0$ by neutrality and
+nonplanarity, we can choose a constant $a_\epsilon=O(\epsilon^7)$
+making $u=f-v+a_\epsilon$ neutral. Integrating by parts twice gives
+\[
+ K(f)-K(u)=\epsilon^5\left(2\lambda\kappa_f''(\theta_0)\int\chi
+             -\lambda^2\int|\chi''|^2+o(1)\right).
+\]
+Choose $\lambda$ of the sign of $\kappa_f''(\theta_0)$ and small
+enough that the leading coefficient is positive.
+On the other hand, applying \eqref{eq:segment} to arbitrary smooth
+tests of modulus at most one yields
+\[
+ \|D_f-D_u\|_1
+ \le \int_\T |f-u|(|\kappa_f|+|\kappa_u|)=O(\epsilon^6),
+\]
+since both curvatures are $O(\epsilon)$ on the bump.
+Thus \eqref{eq:modulus} gives
+$I_\zeta(f)\le K(u)+O(\epsilon^6|\log\epsilon|)$ uniformly in
+admissible weights. Fixing a sufficiently small $\epsilon$ proves
+the strict gap.
+\end{proof}
 
 \subsection{Twofold data separate the bounds}\label{sec:twofold}
 Set $f_2(\theta)=1+b\cos(2\theta)$ with $b=\sqrt{2/3}$.
@@ -1846,8 +1947,11 @@ It follows that
 \]
 In fact $c_*\|D_{f_2}\|_1<\mathcal L(f_2)\le 8\pi$.
 The strict inequality follows from Theorem~\ref{thm:stability},
-since $f_2$ is smooth and nonplanar. Whether the upper bound is
-attained for these data remains undecided here.
+since $f_2$ is smooth and nonplanar. Also
+$\kappa_{f_2}=1-3b\cos(2\theta)$ has zeros and
+$\kappa_{f_2}''=4$ at each of them. Hence
+$\mathcal B(f_2)<8\pi$ by Proposition~\ref{prop:dual}.
+This leaves open whether $\mathcal L(f_2)=8\pi$.
 
 \subsection{Why the boundary conditions matter}
 For a straight fold the in-plane displacement can cancel the strain
@@ -1895,8 +1999,8 @@ $\sin(2\gamma)=2u_0\sqrt{1-u_0^2}$ and $\cos(2\gamma)=2u_0^2-1$.
 The script also checks algebraic identities for the strain,
 the determinant and the angular calculation, and tests the annulus
 selection on one finite configuration. The continuum estimates,
-compactness, developability, transfer, angular minimization, stability
-and second-order comparison are proved analytically.
+compactness, developability, transfer, angular minimization, stability,
+second-order comparison and strict gap for tests are proved analytically.
 
 \section*{Author contributions and use of AI}
 \begingroup\hyphenpenalty=10000

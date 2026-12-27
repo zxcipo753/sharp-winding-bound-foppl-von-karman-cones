@@ -46,8 +46,11 @@ require a winding decomposition with infinite total slope-loop length.
 Lemma 7 bounds the sum of bending costs of all terms except the one
 with largest positive area by a constant times the total deficit.
 For the smooth twofold example, the lower limit is strictly greater
-than the winding bound and at most $8\pi$. Its exact value, the
-general coefficient and a full Γ-limit remain open here.
+than the winding bound and at most $8\pi$. Proposition 9 shows that
+even the supremum over all smooth tests allowed in Proposition 2
+falls strictly below $8\pi$. The actual energy could still have
+coefficient $8\pi$. Its exact value, the general coefficient and a
+full Γ-limit remain open here.
 
 ## Reproduction
 
@@ -73,5 +76,6 @@ annuli with four distinct group counts.
 The root enclosure uses the uniqueness and monotonicity proved in
 Section 6. The Fourier estimates, continuum annulus count, Sobolev
 compactness and developability, winding limits, classification
-of equality, stability and the second-order comparison are proved
-analytically. The finite tests do not certify those arguments.
+of equality, stability, the second-order comparison and the strict
+gap for weighted tests are proved analytically. The finite tests
+do not certify those arguments.
